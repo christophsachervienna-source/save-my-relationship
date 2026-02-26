@@ -10,7 +10,7 @@ const credentials = [
 
 const About = () => {
   return (
-    <section className="py-24 bg-background">
+    <section id="ueber-mich" className="py-24 bg-background">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Photo */}

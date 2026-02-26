@@ -26,18 +26,42 @@ const Navbar = () => {
           Christoph Sacher, MSc.
         </Link>
         <div className="flex items-center gap-4">
+          <a
+            href="#how-it-works"
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
+          >
+            So funktioniert's
+          </a>
+          <a
+            href="#ueber-mich"
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
+          >
+            Über mich
+          </a>
+          <a
+            href="#erfahrungen"
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
+          >
+            Erfahrungen
+          </a>
+          <a
+            href="#faq"
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
+          >
+            FAQ
+          </a>
           <Link
             to="/ratgeber"
-            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden sm:block"
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
           >
             Ratgeber
           </Link>
-          <Button variant="hero" size="sm" className="px-6 hidden sm:inline-flex" asChild>
+          <Button variant="hero" size="sm" className="px-6 hidden md:inline-flex" asChild>
             <Link to="/beziehungsanalyse">Beziehungsanalyse starten</Link>
           </Button>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="sm:hidden text-primary-foreground p-1"
+            className="md:hidden text-primary-foreground p-1"
             aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
           >
             {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -46,7 +70,35 @@ const Navbar = () => {
       </div>
 
       {menuOpen && (
-        <div className="sm:hidden bg-primary/95 backdrop-blur-md border-t border-primary-foreground/10 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-primary/95 backdrop-blur-md border-t border-primary-foreground/10 px-6 py-4 flex flex-col gap-4">
+          <a
+            href="#how-it-works"
+            onClick={() => setMenuOpen(false)}
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
+          >
+            So funktioniert's
+          </a>
+          <a
+            href="#ueber-mich"
+            onClick={() => setMenuOpen(false)}
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
+          >
+            Über mich
+          </a>
+          <a
+            href="#erfahrungen"
+            onClick={() => setMenuOpen(false)}
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
+          >
+            Erfahrungen
+          </a>
+          <a
+            href="#faq"
+            onClick={() => setMenuOpen(false)}
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
+          >
+            FAQ
+          </a>
           <Link
             to="/ratgeber"
             onClick={() => setMenuOpen(false)}
