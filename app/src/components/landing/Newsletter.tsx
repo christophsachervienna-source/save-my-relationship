@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
 
-const API_BASE = "";
+const API_BASE = import.meta.env.VITE_API_BASE || "";
 
 const Newsletter = () => {
   const [email, setEmail] = useState("");
@@ -64,6 +64,7 @@ const Newsletter = () => {
               <Input
                 type="email"
                 placeholder="deine@email.de"
+                aria-label="E-Mail-Adresse"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="flex-1 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 py-6 text-base"

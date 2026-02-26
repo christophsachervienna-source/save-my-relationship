@@ -38,17 +38,16 @@ const Datenschutz = () => {
             <h2 className="font-display text-xl text-foreground">
               2. Verantwortliche Stelle
             </h2>
-            {/* TODO: Fill in real details */}
             <p>
               Christoph Sacher
               <br />
-              [Straße und Hausnummer]
+              Carrer l'Esperança, 32
               <br />
-              [PLZ Ort]
+              07590 Cala Agulla, Illes Balears
               <br />
-              Österreich
+              Spanien
               <br />
-              E-Mail: [deine@email.de]
+              E-Mail: office@christophsacher.com
             </p>
           </section>
 

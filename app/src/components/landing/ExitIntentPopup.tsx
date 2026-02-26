@@ -73,9 +73,9 @@ const ExitIntentPopup = () => {
           </Dialog.Close>
 
           <div className="text-center">
-            <h2 className="font-display text-2xl md:text-3xl text-foreground mb-4">
+            <Dialog.Title className="font-display text-2xl md:text-3xl text-foreground mb-4">
               Du bist nicht allein.
-            </h2>
+            </Dialog.Title>
             <p className="font-body text-muted-foreground text-base leading-relaxed mb-8">
               Über 2.000 Menschen haben die kostenlose Beziehungsanalyse bereits
               gemacht. In nur 3 Minuten weißt du, wo ihr steht.

@@ -1,5 +1,6 @@
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 const Footer = () => {
   return (
@@ -26,7 +27,7 @@ const Footer = () => {
               Datenschutz
             </Link>
             <a
-              href="https://wa.me/4367762037179"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-body text-background/60 hover:text-background text-sm transition-colors"

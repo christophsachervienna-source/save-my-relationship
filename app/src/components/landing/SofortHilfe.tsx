@@ -1,10 +1,6 @@
 import { MessageCircle, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const WHATSAPP_NUMBER = "4367762037179";
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hallo Christoph, ich bin gerade in einer schwierigen Situation mit meiner Beziehung und brauche Hilfe."
-);
+import { WHATSAPP_URL } from "@/lib/constants";
 
 const SofortHilfe = () => {
   return (
@@ -73,7 +69,7 @@ const SofortHilfe = () => {
               asChild
             >
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -26,38 +26,25 @@ const Impressum = () => {
             <h2 className="font-display text-xl text-foreground">
               Angaben gemäß § 5 TMG
             </h2>
-            {/* TODO: Fill in your real business details */}
             <p>
               Christoph Sacher
               <br />
               Beziehungscoaching
               <br />
-              [Straße und Hausnummer]
+              Carrer l'Esperança, 32
               <br />
-              [PLZ Ort]
+              07590 Cala Agulla, Illes Balears
               <br />
-              Österreich
+              Spanien
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-foreground">Kontakt</h2>
             <p>
-              E-Mail: [deine@email.de]
+              E-Mail: office@christophsacher.com
               <br />
               Telefon: +43 677 620 37 179
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl text-foreground">
-              Umsatzsteuer-ID
-            </h2>
-            <p>
-              Umsatzsteuer-Identifikationsnummer gemäß § 27a
-              Umsatzsteuergesetz:
-              <br />
-              [USt-IdNr. einfügen oder "Kleinunternehmerregelung gemäß § 19 UStG" angeben]
             </p>
           </section>
 
@@ -68,7 +55,9 @@ const Impressum = () => {
             <p>
               Christoph Sacher
               <br />
-              [Adresse wie oben]
+              Carrer l'Esperança, 32
+              <br />
+              07590 Cala Agulla, Illes Balears
             </p>
           </section>
 
