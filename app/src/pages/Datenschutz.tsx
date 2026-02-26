@@ -102,7 +102,65 @@ const Datenschutz = () => {
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              4. Hosting
+              4. Webanalyse (Vercel Analytics)
+            </h2>
+            <p>
+              Diese Website nutzt Vercel Analytics, einen Analysedienst der
+              Vercel Inc. (USA). Vercel Analytics erfasst anonymisierte
+              Leistungsdaten wie Seitenladezeiten und Web Vitals. Es werden
+              keine Cookies gesetzt und keine personenbezogenen Daten
+              (z.&nbsp;B. IP-Adressen) gespeichert. Die Verarbeitung dient
+              der Verbesserung der Website-Performance. Rechtsgrundlage ist
+              Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes
+              Interesse). Weitere Informationen findest du in der{" "}
+              <a
+                href="https://vercel.com/docs/analytics/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                Datenschutzerklärung von Vercel Analytics
+              </a>
+              .
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl text-foreground">
+              5. Cookies
+            </h2>
+            <p>
+              Diese Website verwendet Cookies und ähnliche Technologien.
+              Beim ersten Besuch wirst du über ein Cookie-Banner um deine
+              Einwilligung gebeten. Du kannst deine Einstellungen jederzeit
+              über den Link „Cookie-Einstellungen" im Footer ändern.
+            </p>
+
+            <h3 className="font-display text-lg text-foreground mt-4">
+              Notwendige Cookies
+            </h3>
+            <p>
+              Diese Cookies sind für den Betrieb der Website erforderlich
+              (z.&nbsp;B. Speicherung deiner Cookie-Einstellungen). Sie
+              können nicht deaktiviert werden. Rechtsgrundlage:
+              Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO.
+            </p>
+
+            <h3 className="font-display text-lg text-foreground mt-4">
+              Marketing-Cookies
+            </h3>
+            <p>
+              Marketing-Cookies werden von Google Ads gesetzt, um die
+              Wirksamkeit von Werbekampagnen zu messen und dir relevante
+              Anzeigen zu zeigen. Diese Cookies werden nur mit deiner
+              ausdrücklichen Einwilligung gesetzt. Rechtsgrundlage:
+              Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (Einwilligung).
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl text-foreground">
+              6. Hosting
             </h2>
             <p>
               Diese Website wird bei Vercel Inc. (340 S Lemon Ave #4133,
@@ -124,7 +182,7 @@ const Datenschutz = () => {
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              5. Deine Rechte
+              7. Deine Rechte
             </h2>
             <p>Du hast jederzeit das Recht auf:</p>
             <ul className="list-disc list-inside space-y-1 mt-2">
@@ -144,13 +202,50 @@ const Datenschutz = () => {
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              6. Google Ads
+              8. Google Ads & Conversion-Tracking
             </h2>
             <p>
               Diese Website nutzt Google Ads, einen Dienst der Google Ireland
-              Limited. Google kann Cookies setzen, um relevante Anzeigen zu
-              schalten und die Wirksamkeit von Kampagnen zu messen. Weitere
-              Informationen findest du in der{" "}
+              Limited (Gordon House, Barrow Street, Dublin 4, Irland).
+            </p>
+
+            <h3 className="font-display text-lg text-foreground mt-4">
+              Conversion-Tracking
+            </h3>
+            <p>
+              Wenn du über eine Google-Anzeige auf unsere Website gelangst,
+              wird von Google Ads ein Cookie auf deinem Gerät gesetzt
+              (Conversion-Cookie). Dieses Cookie dient dazu, den Erfolg
+              unserer Werbekampagnen zu messen — beispielsweise ob du die
+              Beziehungsanalyse abgeschlossen oder ein Erstgespräch
+              angefragt hast. Die erhobenen Daten werden von Google
+              anonymisiert ausgewertet und an uns nur in aggregierter Form
+              übermittelt. Wir erfahren nicht, welche Nutzer konkret über
+              eine Anzeige zu uns gekommen sind.
+            </p>
+            <p>
+              Das Conversion-Tracking wird nur aktiviert, wenn du über das
+              Cookie-Banner in die Kategorie „Marketing" eingewilligt hast.
+              Rechtsgrundlage: Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO
+              (Einwilligung).
+            </p>
+
+            <h3 className="font-display text-lg text-foreground mt-4">
+              Opt-out
+            </h3>
+            <p>
+              Du kannst deine Einwilligung jederzeit über den
+              Link „Cookie-Einstellungen" im Footer widerrufen. Darüber
+              hinaus kannst du personalisierte Werbung in den{" "}
+              <a
+                href="https://adssettings.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                Google-Anzeigeneinstellungen
+              </a>{" "}
+              deaktivieren. Weitere Informationen findest du in der{" "}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"

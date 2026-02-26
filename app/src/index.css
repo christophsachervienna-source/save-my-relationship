@@ -126,5 +126,17 @@
   .shadow-gold {
     box-shadow: 0 10px 40px -10px hsl(38 70% 55% / 0.3);
   }
+}
 
+/* Ratgeber article prose refinements */
+.prose-article > :first-child {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: hsl(160 15% 30%);
+}
+
+.prose-article ol > li::marker {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: hsl(38 70% 45%);
 }

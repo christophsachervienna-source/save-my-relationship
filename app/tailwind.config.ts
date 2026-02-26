@@ -104,19 +104,116 @@ export default {
         "fade-up": "fade-up 0.8s ease-out forwards",
         "fade-in": "fade-in 0.6s ease-out forwards",
       },
-      typography: {
+      typography: ({ theme }) => ({
         DEFAULT: {
           css: {
+            '--tw-prose-body': 'hsl(160 25% 14%)',
+            '--tw-prose-headings': 'hsl(160 25% 14%)',
+            '--tw-prose-lead': 'hsl(160 10% 35%)',
+            '--tw-prose-bold': 'hsl(160 25% 14%)',
+            '--tw-prose-counters': 'hsl(38 70% 45%)',
+            '--tw-prose-bullets': 'hsl(38 70% 55%)',
+            '--tw-prose-hr': 'hsl(40 20% 85%)',
+            '--tw-prose-quotes': 'hsl(160 25% 20%)',
+            '--tw-prose-quote-borders': 'hsl(38 70% 55%)',
+            '--tw-prose-links': 'hsl(38 70% 40%)',
+            maxWidth: '72ch',
+            fontSize: '1.075rem',
+            lineHeight: '1.85',
             'h1, h2, h3, h4, h5, h6': {
               fontFamily: '"Playfair Display", serif',
+              fontWeight: '600',
             },
-            'body, p, li, td, th, blockquote': {
+            'p, li, td, th, blockquote': {
               fontFamily: '"DM Sans", sans-serif',
             },
-            maxWidth: '75ch',
+            h2: {
+              fontSize: '1.6rem',
+              marginTop: '3rem',
+              marginBottom: '1.25rem',
+              lineHeight: '1.3',
+              letterSpacing: '-0.01em',
+            },
+            h3: {
+              fontSize: '1.3rem',
+              marginTop: '2.25rem',
+              marginBottom: '0.75rem',
+              lineHeight: '1.35',
+            },
+            p: {
+              marginTop: '1.25em',
+              marginBottom: '1.25em',
+            },
+            blockquote: {
+              fontStyle: 'normal',
+              fontWeight: '400',
+              borderLeftWidth: '3px',
+              borderLeftColor: 'hsl(38 70% 55%)',
+              backgroundColor: 'hsl(40 30% 95%)',
+              borderRadius: '0 0.5rem 0.5rem 0',
+              padding: '1.25rem 1.5rem',
+              marginTop: '2rem',
+              marginBottom: '2rem',
+            },
+            'blockquote p': {
+              marginTop: '0',
+              marginBottom: '0',
+              color: 'hsl(160 20% 25%)',
+              lineHeight: '1.7',
+            },
+            'blockquote p::before': {
+              content: 'none',
+            },
+            'blockquote p::after': {
+              content: 'none',
+            },
+            hr: {
+              borderColor: 'transparent',
+              borderTopWidth: '0',
+              marginTop: '3rem',
+              marginBottom: '3rem',
+              height: '1px',
+              backgroundImage: 'linear-gradient(to right, transparent, hsl(38 70% 55% / 0.4), transparent)',
+            },
+            ul: {
+              marginTop: '1rem',
+              marginBottom: '1rem',
+            },
+            'ul > li': {
+              paddingLeft: '0.5rem',
+              marginTop: '0.5em',
+              marginBottom: '0.5em',
+            },
+            ol: {
+              marginTop: '1rem',
+              marginBottom: '1rem',
+            },
+            'ol > li': {
+              paddingLeft: '0.5rem',
+              marginTop: '0.5em',
+              marginBottom: '0.5em',
+            },
+            strong: {
+              fontWeight: '600',
+              color: 'hsl(160 25% 14%)',
+            },
+            em: {
+              color: 'hsl(160 20% 30%)',
+            },
+            a: {
+              color: 'hsl(38 70% 40%)',
+              textDecoration: 'underline',
+              textUnderlineOffset: '3px',
+              textDecorationColor: 'hsl(38 70% 55% / 0.4)',
+              fontWeight: '500',
+              '&:hover': {
+                color: 'hsl(38 70% 30%)',
+                textDecorationColor: 'hsl(38 70% 55%)',
+              },
+            },
           },
         },
-      },
+      }),
     },
   },
   plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],

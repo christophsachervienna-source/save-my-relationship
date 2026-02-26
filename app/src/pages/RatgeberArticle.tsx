@@ -72,24 +72,27 @@ const RatgeberArticle = () => {
 
       <Navbar />
 
-      <article className="pt-32 pb-16 bg-background">
+      <article className="pt-32 pb-20 bg-background">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-2xl mx-auto">
             <Link
               to="/ratgeber"
-              className="inline-flex items-center gap-1 font-body text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+              className="inline-flex items-center gap-1.5 font-body text-sm text-muted-foreground hover:text-gold-dark transition-colors mb-10"
             >
               <ArrowLeft className="w-4 h-4" />
               Alle Ratgeber
             </Link>
 
-            <header className="mb-12">
-              <h1 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground leading-tight mb-4">
+            <header className="mb-16">
+              <h1 className="font-display text-3xl md:text-4xl lg:text-[2.75rem] text-foreground leading-[1.2] mb-6">
                 {article.title}
               </h1>
-              <div className="flex items-center gap-4 font-body text-muted-foreground text-sm">
+              <p className="font-body text-muted-foreground text-lg leading-relaxed mb-8">
+                {article.description}
+              </p>
+              <div className="flex items-center gap-3 font-body text-muted-foreground/70 text-sm border-t border-border pt-6">
                 <span>{article.author}</span>
-                <span>·</span>
+                <span className="text-border">|</span>
                 <span>
                   {new Date(article.date).toLocaleDateString('de-AT', {
                     day: 'numeric',
@@ -97,7 +100,7 @@ const RatgeberArticle = () => {
                     year: 'numeric',
                   })}
                 </span>
-                <span>·</span>
+                <span className="text-border">|</span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
                   {article.readingTime} Min. Lesezeit
@@ -105,7 +108,7 @@ const RatgeberArticle = () => {
               </div>
             </header>
 
-            <div className="prose prose-lg prose-foreground max-w-none">
+            <div className="prose prose-lg max-w-none prose-article">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {article.content}
               </ReactMarkdown>
