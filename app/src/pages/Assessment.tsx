@@ -348,8 +348,8 @@ const Assessment = () => {
   const getScoreLabel = (score: number) => {
     if (score < 35) return { label: "Kritisch", description: "Hier liegt dringender Handlungsbedarf." };
     if (score < 55) return { label: "Angespannt", description: "Es gibt deutliche Herausforderungen." };
-    if (score < 75) return { label: "Ausbaufähig", description: "Gute Basis, aber Potenzial nach oben." };
-    return { label: "Stark", description: "Ihr seid auf einem guten Weg!" };
+    if (score < 75) return { label: "Wackelig", description: "Es gibt spürbare Risse — handelt jetzt." };
+    return { label: "Stabil", description: "Gute Grundlage — aber bleibt nicht stehen." };
   };
 
   const getZoneMessage = (score: number) => {

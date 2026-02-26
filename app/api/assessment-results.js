@@ -86,13 +86,13 @@ export default async function handler(req, res) {
       body: "Die Probleme werden sich ohne aktives Handeln nicht von alleine lösen. Du brauchst jetzt einen klaren nächsten Schritt.",
       color: "#D97706",
     },
-    "Ausbaufähig": {
+    "Wackelig": {
       headline: "Eure Beziehung hat Potenzial.",
       body: "Du hast es früh erkannt. Das ist deine Chance. Viele warten, bis es zu spät ist. Du nicht.",
       color: "#2563EB",
     },
-    Stark: {
-      headline: "Ihr seid auf einem guten Weg!",
+    Stabil: {
+      headline: "Gute Grundlage — aber bleibt nicht stehen.",
       body: "Eure Beziehung zeigt Stärke. Ein Coaching kann euch helfen, das Level zu halten und weiter zu wachsen.",
       color: "#16A34A",
     },
