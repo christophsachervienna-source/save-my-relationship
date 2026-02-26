@@ -346,14 +346,14 @@ const Assessment = () => {
   };
 
   const getScoreLabel = (score: number) => {
-    if (score < 35) return { label: "Kritisch", description: "Hier liegt dringender Handlungsbedarf." };
-    if (score < 55) return { label: "Angespannt", description: "Es gibt deutliche Herausforderungen." };
-    if (score < 75) return { label: "Wackelig", description: "Es gibt spürbare Risse — handelt jetzt." };
+    if (score < 65) return { label: "Kritisch", description: "Hier liegt dringender Handlungsbedarf." };
+    if (score < 75) return { label: "Angespannt", description: "Es gibt deutliche Herausforderungen." };
+    if (score < 85) return { label: "Wackelig", description: "Es gibt spürbare Risse — handelt jetzt." };
     return { label: "Stabil", description: "Gute Grundlage — aber bleibt nicht stehen." };
   };
 
   const getZoneMessage = (score: number) => {
-    if (score < 35) {
+    if (score < 65) {
       return {
         headline: "Deine Beziehung steht auf der Kippe.",
         body: "Ohne Veränderung wird sich die Situation in den nächsten Wochen weiter verschärfen. Aber du bist hier — das zeigt, dass du bereit bist. Jetzt zählt jeder Tag.",
@@ -362,7 +362,7 @@ const Assessment = () => {
         urgency: "critical" as const,
       };
     }
-    if (score < 55) {
+    if (score < 75) {
       return {
         headline: "Es gibt ernste Risse — aber die Grundlage ist noch da.",
         body: "Die Probleme werden sich ohne aktives Handeln nicht von alleine lösen. Du brauchst jetzt einen klaren nächsten Schritt.",
@@ -371,7 +371,7 @@ const Assessment = () => {
         urgency: "high" as const,
       };
     }
-    if (score < 75) {
+    if (score < 85) {
       return {
         headline: "Eure Beziehung hat Potenzial — lass uns daran arbeiten.",
         body: "Du hast es früh erkannt. Das ist deine Chance. Viele warten, bis es zu spät ist. Du nicht. Das ist bereits ein Zeichen von Stärke.",
