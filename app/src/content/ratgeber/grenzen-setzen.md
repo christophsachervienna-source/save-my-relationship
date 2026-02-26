@@ -2,7 +2,7 @@
 title: "Grenzen setzen in der Beziehung — ohne den anderen zu verlieren"
 description: "Grenzen setzen fällt vielen in der Partnerschaft schwer. Lerne, warum gesunde Grenzen die Beziehung stärken und wie du sie klar kommunizierst."
 slug: "grenzen-setzen"
-date: "2026-02-26"
+date: "2026-01-03"
 author: "Christoph Sacher"
 readingTime: 8
 keywords: ["Grenzen setzen Beziehung", "Grenzen Partnerschaft", "Nein sagen Beziehung", "gesunde Grenzen", "Abgrenzung Partnerschaft"]

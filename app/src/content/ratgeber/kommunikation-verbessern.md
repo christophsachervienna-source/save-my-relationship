@@ -2,7 +2,7 @@
 title: "Kommunikation in der Beziehung verbessern: Ein praktischer Leitfaden"
 description: "Streit, Missverständnisse, Schweigen — schlechte Kommunikation ist die häufigste Ursache für Beziehungsprobleme. So verbesserst du sie nachhaltig."
 slug: "kommunikation-verbessern"
-date: "2026-02-26"
+date: "2025-12-24"
 author: "Christoph Sacher"
 readingTime: 7
 keywords: ["Kommunikation Beziehung", "Kommunikation verbessern", "Beziehung Gespräche", "Streit vermeiden", "besser kommunizieren Partnerschaft"]

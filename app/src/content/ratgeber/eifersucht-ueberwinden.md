@@ -2,7 +2,7 @@
 title: "Eifersucht überwinden: Wenn Misstrauen die Beziehung vergiftet"
 description: "Eifersucht zerstört Vertrauen und Nähe. Lerne, woher deine Eifersucht kommt und wie du sie Schritt für Schritt überwindest — für eine freiere Beziehung."
 slug: "eifersucht-ueberwinden"
-date: "2026-02-26"
+date: "2026-02-04"
 author: "Christoph Sacher"
 readingTime: 7
 keywords: ["Eifersucht überwinden", "Eifersucht Beziehung", "Misstrauen Partnerschaft", "krankhaft eifersüchtig", "Eifersucht bekämpfen"]

@@ -2,7 +2,7 @@
 title: "Nähe und Distanz in der Beziehung: Das Gleichgewicht finden"
 description: "Einer will mehr Nähe, der andere mehr Freiraum — dieses Muster belastet viele Paare. Erfahre, wie ihr ein gesundes Gleichgewicht findet."
 slug: "naehe-und-distanz"
-date: "2026-02-26"
+date: "2026-01-19"
 author: "Christoph Sacher"
 readingTime: 7
 keywords: ["Nähe und Distanz Beziehung", "Freiraum Partnerschaft", "Klammern Beziehung", "Partner zieht sich zurück", "Bindungsangst"]

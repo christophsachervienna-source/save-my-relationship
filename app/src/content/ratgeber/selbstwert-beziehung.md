@@ -2,7 +2,7 @@
 title: "Selbstwert und Beziehung: Warum du dich selbst lieben musst"
 description: "Dein Selbstwert beeinflusst deine Beziehung mehr, als du denkst. Erfahre, warum Selbstliebe die Grundlage jeder gesunden Partnerschaft ist."
 slug: "selbstwert-beziehung"
-date: "2026-02-26"
+date: "2025-12-09"
 author: "Christoph Sacher"
 readingTime: 7
 keywords: ["Selbstwert Beziehung", "Selbstliebe Partnerschaft", "geringes Selbstwertgefühl Beziehung", "Selbstwert stärken", "sich selbst lieben Beziehung"]

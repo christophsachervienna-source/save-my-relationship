@@ -2,7 +2,7 @@
 title: "Trennung verarbeiten: Wie du nach dem Ende wieder zu dir findest"
 description: "Eine Trennung ist einer der schmerzhaftesten Einschnitte im Leben. Erfahre, wie du den Schmerz verarbeitest und gestärkt aus der Krise hervorgehst."
 slug: "trennung-verarbeiten"
-date: "2026-02-26"
+date: "2026-02-18"
 author: "Christoph Sacher"
 readingTime: 9
 keywords: ["Trennung verarbeiten", "Liebeskummer überwinden", "nach Trennung", "Trennung verarbeiten Phasen", "Trennungsschmerz bewältigen"]

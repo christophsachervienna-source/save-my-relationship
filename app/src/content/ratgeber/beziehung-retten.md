@@ -2,7 +2,7 @@
 title: "Beziehung retten: 7 Schritte die wirklich funktionieren"
 description: "Deine Beziehung steckt in der Krise? Erfahre 7 bewährte Schritte, mit denen Paare ihre Beziehung retten — aus der Praxis eines Beziehungscoaches."
 slug: "beziehung-retten"
-date: "2026-02-26"
+date: "2026-02-11"
 author: "Christoph Sacher"
 readingTime: 8
 keywords: ["Beziehung retten", "Beziehungskrise", "Beziehung verbessern", "Beziehungsprobleme lösen", "Partnerschaft retten"]

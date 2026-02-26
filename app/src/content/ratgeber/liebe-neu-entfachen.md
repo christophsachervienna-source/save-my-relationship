@@ -2,7 +2,7 @@
 title: "Die Liebe neu entfachen: Wenn die Leidenschaft einschläft"
 description: "Die Schmetterlinge sind weg, der Alltag hat übernommen. Erfahre, wie du die Liebe und Leidenschaft in deiner Beziehung zurückholst."
 slug: "liebe-neu-entfachen"
-date: "2026-02-26"
+date: "2026-02-25"
 author: "Christoph Sacher"
 readingTime: 7
 keywords: ["Liebe neu entfachen", "Leidenschaft zurückholen", "Beziehung langweilig", "Routine Beziehung", "Liebe wiederbeleben"]

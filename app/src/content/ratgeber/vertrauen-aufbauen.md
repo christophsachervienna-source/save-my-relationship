@@ -2,7 +2,7 @@
 title: "Vertrauen in der Beziehung aufbauen nach Vertrauensbruch"
 description: "Vertrauensbruch in der Partnerschaft — und jetzt? Lerne, wie du nach Lügen, Betrug oder Enttäuschung wieder Vertrauen aufbauen kannst."
 slug: "vertrauen-aufbauen"
-date: "2026-02-26"
+date: "2026-01-11"
 author: "Christoph Sacher"
 readingTime: 9
 keywords: ["Vertrauen aufbauen", "Vertrauensbruch Beziehung", "Vertrauen wiederherstellen", "nach Betrug Vertrauen", "Partnerschaft Vertrauen"]

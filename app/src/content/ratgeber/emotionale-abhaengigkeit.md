@@ -2,7 +2,7 @@
 title: "Emotionale Abhängigkeit erkennen und überwinden"
 description: "Emotionale Abhängigkeit macht dich klein und deine Beziehung instabil. Erfahre, woran du sie erkennst und wie du Schritt für Schritt freier wirst."
 slug: "emotionale-abhaengigkeit"
-date: "2026-02-26"
+date: "2025-12-17"
 author: "Christoph Sacher"
 readingTime: 8
 keywords: ["emotionale Abhängigkeit", "emotionale Abhängigkeit überwinden", "Abhängigkeit Beziehung", "Co-Abhängigkeit", "Verlustangst Partnerschaft"]

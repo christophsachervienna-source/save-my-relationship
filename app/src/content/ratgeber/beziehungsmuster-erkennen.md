@@ -2,7 +2,7 @@
 title: "Beziehungsmuster erkennen: Warum du immer wieder dieselben Probleme hast"
 description: "Immer derselbe Typ, immer dasselbe Ende? Lerne, deine unbewussten Beziehungsmuster zu erkennen — und endlich zu durchbrechen."
 slug: "beziehungsmuster-erkennen"
-date: "2026-02-26"
+date: "2025-12-02"
 author: "Christoph Sacher"
 readingTime: 7
 keywords: ["Beziehungsmuster erkennen", "toxische Beziehungsmuster", "immer gleiche Probleme Beziehung", "Beziehungsmuster durchbrechen", "unbewusste Muster Partnerschaft"]

@@ -2,7 +2,7 @@
 title: "Streit in der Beziehung richtig lösen — ohne Verlierer"
 description: "Ständiger Streit belastet jede Beziehung. Lerne, wie ihr Konflikte konstruktiv löst, sodass sich beide gehört fühlen — statt immer wieder dieselben Kämpfe zu führen."
 slug: "streit-richtig-loesen"
-date: "2026-02-26"
+date: "2026-01-27"
 author: "Christoph Sacher"
 readingTime: 8
 keywords: ["Streit Beziehung lösen", "Konflikte Partnerschaft", "ständig Streit", "konstruktiv streiten", "Beziehung Streit vermeiden"]
