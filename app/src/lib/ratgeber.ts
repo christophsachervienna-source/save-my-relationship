@@ -1,5 +1,3 @@
-import matter from 'gray-matter'
-
 export interface Article {
   slug: string
   title: string
@@ -16,8 +14,32 @@ const modules = import.meta.glob('../content/ratgeber/*.md', {
   eager: true,
 }) as Record<string, { default: string }>
 
+function parseFrontmatter(raw: string): { data: Record<string, any>; content: string } {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/)
+  if (!match) return { data: {}, content: raw }
+
+  const yamlBlock = match[1]
+  const content = match[2]
+  const data: Record<string, any> = {}
+
+  for (const line of yamlBlock.split(/\r?\n/)) {
+    const m = line.match(/^(\w+):\s*(.+)$/)
+    if (!m) continue
+    const [, key, rawVal] = m
+    let val: any = rawVal.replace(/^["']|["']$/g, '')
+    if (val.startsWith('[')) {
+      try { val = JSON.parse(val.replace(/'/g, '"')) } catch { /* keep as string */ }
+    } else if (!isNaN(Number(val)) && val !== '') {
+      val = Number(val)
+    }
+    data[key] = val
+  }
+
+  return { data, content }
+}
+
 function parseArticle(filePath: string, raw: string): Article {
-  const { data, content } = matter(raw)
+  const { data, content } = parseFrontmatter(raw)
   const slug = filePath.split('/').pop()!.replace(/\.md$/, '')
   return {
     slug: data.slug || slug,

@@ -16,6 +16,9 @@ const Footer = () => {
           </div>
 
           <div className="flex items-center gap-8">
+            <Link to="/ratgeber" className="font-body text-background/60 hover:text-background text-sm transition-colors">
+              Ratgeber
+            </Link>
             <Link to="/impressum" className="font-body text-background/60 hover:text-background text-sm transition-colors">
               Impressum
             </Link>

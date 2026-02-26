@@ -20,12 +20,20 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="font-display text-xl text-primary-foreground tracking-wide">
+        <Link to="/" className="font-display text-xl text-primary-foreground tracking-wide">
           Christoph Sacher, MSc.
-        </a>
-        <Button variant="hero" size="sm" className="px-6" asChild>
-          <Link to="/beziehungsanalyse">Beziehungsanalyse starten</Link>
-        </Button>
+        </Link>
+        <div className="flex items-center gap-6">
+          <Link
+            to="/ratgeber"
+            className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden sm:block"
+          >
+            Ratgeber
+          </Link>
+          <Button variant="hero" size="sm" className="px-6" asChild>
+            <Link to="/beziehungsanalyse">Beziehungsanalyse starten</Link>
+          </Button>
+        </div>
       </div>
     </nav>
   );
