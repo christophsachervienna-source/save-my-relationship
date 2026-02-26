@@ -21,15 +21,6 @@ const About = () => {
                 alt="Christoph Sacher — Beziehungscoach"
                 className="w-full h-full object-cover object-top"
               />
-              {/* Name overlay */}
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent pt-16 pb-5 px-6">
-                <p className="font-display text-white font-semibold text-lg">
-                  Christoph Sacher, MSc.
-                </p>
-                <p className="font-body text-white/70 text-sm">
-                  Beziehungscoach
-                </p>
-              </div>
             </div>
             {/* Decorative element */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-2xl bg-accent/10 -z-10" />

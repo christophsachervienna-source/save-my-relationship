@@ -21,7 +21,7 @@ const AssessmentCTA = () => {
             Beziehung wirklich steht. In nur 3 Minuten – vertraulich und
             unverbindlich.
           </p>
-          <Button variant="hero" size="lg" className="text-lg px-12 py-7 group" asChild onClick={() => trackEvent("cta_bottom_assessment")}>
+          <Button variant="hero" size="lg" className="text-lg px-6 md:px-12 py-7 group max-w-full" asChild onClick={() => trackEvent("cta_bottom_assessment")}>
             <Link to="/beziehungsanalyse">
               Kostenlose Beziehungsanalyse starten
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
