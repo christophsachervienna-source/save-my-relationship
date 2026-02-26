@@ -65,7 +65,7 @@ const SofortHilfe = () => {
             <Button
               variant="hero"
               size="lg"
-              className="text-base px-10 py-6 group"
+              className="text-base px-6 sm:px-10 py-6 max-w-full group"
               asChild
             >
               <a

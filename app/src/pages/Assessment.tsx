@@ -496,7 +496,7 @@ const Assessment = () => {
             <Button
               variant="hero"
               size="lg"
-              className={`text-lg px-12 py-7 group ${
+              className={`text-lg px-6 sm:px-12 py-7 max-w-full whitespace-normal group ${
                 zone.urgency === "critical" ? "animate-pulse" : ""
               }`}
               asChild
@@ -505,7 +505,7 @@ const Assessment = () => {
                 to={`/booking${zone.urgency === "critical" ? "?urgency=critical" : ""}`}
               >
                 {zone.cta}
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-5 h-5 ml-2 shrink-0 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
             <p className="font-body text-primary-foreground/50 text-sm mt-4">
