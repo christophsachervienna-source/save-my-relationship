@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -161,6 +161,28 @@ const categoryInfo = {
 
 const API_BASE = "";
 
+const STORAGE_KEY = "assessment_state";
+
+const getCategoryTip = (category: "communication" | "intimacy" | "trust", score: number): string => {
+  if (category === "communication") {
+    if (score < 35) return "Versucht eine Regel einzuführen: 10 Minuten am Tag nur zuhören, ohne zu antworten.";
+    if (score < 55) return "Nehmt euch vor, bei Konflikten zuerst die Position des anderen in eigenen Worten zusammenzufassen.";
+    if (score < 75) return "Führt ein wöchentliches 'Check-in' ein, bei dem ihr offen über eure Woche sprecht.";
+    return "Weiter so — achtet darauf, diese Basis aktiv zu pflegen.";
+  }
+  if (category === "intimacy") {
+    if (score < 35) return "Beginnt mit einer kleinen täglichen Geste — ein bewusstes 'Wie geht's dir?' kann den Anfang machen.";
+    if (score < 55) return "Plant bewusst einen gemeinsamen Abend pro Woche — ohne Handy.";
+    if (score < 75) return "Probiert etwas Neues zusammen aus — gemeinsame Erlebnisse stärken die Verbindung.";
+    return "Eure Nähe ist spürbar. Achtet darauf, sie auch im stressigen Alltag zu bewahren.";
+  }
+  // trust
+  if (score < 35) return "Vertrauensaufbau beginnt mit kleinen, verlässlichen Versprechen — haltet sie konsequent ein.";
+  if (score < 55) return "Sprecht offen über eure Unsicherheiten — Verletzlichkeit zeigen stärkt die Verbindung.";
+  if (score < 75) return "Achtet darauf, dem anderen bewusst den Benefit of the Doubt zu geben.";
+  return "Weiter so — achtet darauf, diese Basis aktiv zu pflegen.";
+};
+
 const Assessment = () => {
   const navigate = useNavigate();
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -170,9 +192,48 @@ const Assessment = () => {
   const [email, setEmail] = useState("");
   const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [sendingResults, setSendingResults] = useState(false);
+  const [direction, setDirection] = useState<"forward" | "back">("forward");
+  const autoAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Restore state from sessionStorage on mount
   useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const state = JSON.parse(saved);
+        if (state.answers) setAnswers(state.answers);
+        if (typeof state.currentQuestion === "number") setCurrentQuestion(state.currentQuestion);
+        if (state.email) setEmail(state.email);
+        if (state.emailSubmitted) setEmailSubmitted(state.emailSubmitted);
+        if (state.showEmailCapture) setShowEmailCapture(state.showEmailCapture);
+      }
+    } catch {
+      // Ignore corrupted storage
+    }
     trackEvent("assessment_start");
+  }, []);
+
+  // Persist state to sessionStorage on changes
+  useEffect(() => {
+    if (showResults) {
+      sessionStorage.removeItem(STORAGE_KEY);
+      return;
+    }
+    try {
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ answers, currentQuestion, email, emailSubmitted, showEmailCapture })
+      );
+    } catch {
+      // Storage full or unavailable
+    }
+  }, [answers, currentQuestion, email, emailSubmitted, showEmailCapture, showResults]);
+
+  // Cleanup auto-advance timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current);
+    };
   }, []);
 
   const totalSteps = questions.length + 1; // +1 for email capture step
@@ -187,11 +248,13 @@ const Assessment = () => {
   const catInfo = categoryInfo[question.category];
   const CatIcon = catInfo.icon;
 
-  const handleAnswer = (value: string) => {
-    setAnswers((prev) => ({ ...prev, [question.id]: value }));
-  };
-
   const handleNext = () => {
+    if (autoAdvanceRef.current) {
+      clearTimeout(autoAdvanceRef.current);
+      autoAdvanceRef.current = null;
+    }
+    setDirection("forward");
+
     // Show email capture after the designated question
     if (currentQuestion === EMAIL_CAPTURE_AFTER_QUESTION && !emailSubmitted) {
       setShowEmailCapture(true);
@@ -205,21 +268,45 @@ const Assessment = () => {
     }
   };
 
-  const handleEmailSubmit = () => {
-    if (!email.trim()) return;
-    trackEvent("assessment_email_captured");
-    setEmailSubmitted(true);
-    setShowEmailCapture(false);
-    setCurrentQuestion((prev) => prev + 1);
+  // Store latest handleNext in a ref so the auto-advance timeout always calls the current version
+  const handleNextRef = useRef(handleNext);
+  handleNextRef.current = handleNext;
+
+  const handleAnswer = (value: string) => {
+    setAnswers((prev) => ({ ...prev, [question.id]: value }));
+
+    // Auto-advance after 400ms, except on the last question
+    if (currentQuestion < questions.length - 1) {
+      if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current);
+      autoAdvanceRef.current = setTimeout(() => {
+        handleNextRef.current();
+      }, 400);
+    }
   };
 
-  const handleEmailSkip = () => {
+  const handleEmailSubmit = () => {
+    if (!email.trim() || !email.includes("@")) return;
+    trackEvent("assessment_email_captured");
+
+    // Fire-and-forget: capture lead immediately (does not block quiz flow)
+    fetch(`${API_BASE}/api/assessment-email-capture`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim() }),
+    }).catch(() => {});
+
     setEmailSubmitted(true);
     setShowEmailCapture(false);
     setCurrentQuestion((prev) => prev + 1);
   };
 
   const handleBack = () => {
+    if (autoAdvanceRef.current) {
+      clearTimeout(autoAdvanceRef.current);
+      autoAdvanceRef.current = null;
+    }
+    setDirection("back");
+
     if (showEmailCapture) {
       setShowEmailCapture(false);
       return;
@@ -310,6 +397,21 @@ const Assessment = () => {
     // Send results via email if we have an email address
     if (email.trim()) {
       const { categoryScores, totalScore } = getResults();
+
+      // Build detailed Q&A array for the results email
+      const detailedAnswers = questions.map((q) => {
+        const answerValue = answers[q.id];
+        const selectedOption = q.options.find((o) => o.value === answerValue);
+        return {
+          questionId: q.id,
+          category: q.category,
+          questionText: q.text,
+          selectedLabel: selectedOption?.label || "Keine Antwort",
+          score: selectedOption?.score || 0,
+          maxScore: 4,
+        };
+      });
+
       setSendingResults(true);
       try {
         await fetch(`${API_BASE}/api/assessment-results`, {
@@ -324,6 +426,7 @@ const Assessment = () => {
               trust: Math.round(categoryScores.trust),
             },
             zone: getScoreLabel(totalScore).label,
+            detailedAnswers,
           }),
         });
       } catch {
@@ -380,7 +483,7 @@ const Assessment = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && email.trim()) handleEmailSubmit();
+                if (e.key === "Enter" && email.trim() && email.includes("@")) handleEmailSubmit();
               }}
               className="text-center text-base py-6"
               autoFocus
@@ -395,12 +498,6 @@ const Assessment = () => {
               Weiter
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-            <button
-              onClick={handleEmailSkip}
-              className="font-body text-muted-foreground hover:text-foreground text-sm transition-colors block mx-auto"
-            >
-              Überspringen
-            </button>
           </div>
 
           <div className="flex items-center justify-start mt-10">
@@ -454,6 +551,7 @@ const Assessment = () => {
                 const info = categoryInfo[key];
                 const Icon = info.icon;
                 const scoreInfo = getScoreLabel(score);
+                const tip = getCategoryTip(key, score);
                 return (
                   <div key={key} className="bg-card rounded-xl p-6 shadow-premium">
                     <div className="flex items-center gap-3 mb-3">
@@ -466,6 +564,9 @@ const Assessment = () => {
                     <Progress value={score} className="h-2 mb-2" />
                     <p className="font-body text-sm text-muted-foreground">
                       <span className="font-semibold">{scoreInfo.label}</span> – {scoreInfo.description}
+                    </p>
+                    <p className="font-body text-sm text-foreground/70 mt-2 italic">
+                      {tip}
                     </p>
                   </div>
                 );
@@ -511,6 +612,14 @@ const Assessment = () => {
             <p className="font-body text-primary-foreground/50 text-sm mt-4">
               {zone.ctaSub}
             </p>
+            <a
+              href="https://wa.me/4367762037179?text=Hallo%20Christoph%2C%20ich%20habe%20gerade%20die%20Beziehungsanalyse%20gemacht%20und%20w%C3%BCrde%20gerne%20mit%20dir%20dar%C3%BCber%20sprechen."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-body text-primary-foreground/50 hover:text-primary-foreground/70 text-sm mt-3 inline-block transition-colors underline underline-offset-2"
+            >
+              Oder schreib mir direkt auf WhatsApp
+            </a>
           </div>
 
           {sendingResults && (
@@ -567,8 +676,13 @@ const Assessment = () => {
         <Progress value={progress} className="h-2" />
       </div>
 
-      {/* Question */}
-      <div className="container mx-auto px-6 py-8 max-w-2xl">
+      {/* Question with slide animation */}
+      <div
+        key={currentQuestion}
+        className={`container mx-auto px-6 py-8 max-w-2xl ${
+          direction === "forward" ? "animate-slide-forward" : "animate-slide-back"
+        }`}
+      >
         <h2 className="font-display text-xl md:text-2xl text-foreground mb-8 leading-snug">
           {question.text}
         </h2>

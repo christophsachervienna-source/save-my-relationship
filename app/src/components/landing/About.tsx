@@ -33,7 +33,7 @@ const About = () => {
             </p>
             <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
               Ich glaube an die Kraft <br />
-              <span className="italic text-accent">jeder Beziehung</span>
+              <span className="italic text-accent">deiner Beziehung</span>
             </h2>
             <p className="font-body text-muted-foreground text-lg leading-relaxed mb-6">
               Mein Name ist Christoph Sacher. Ich helfe Menschen dabei, ihre
