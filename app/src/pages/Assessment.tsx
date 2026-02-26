@@ -593,9 +593,7 @@ const Assessment = () => {
             <Button
               variant="hero"
               size="lg"
-              className={`text-lg px-6 sm:px-12 py-7 max-w-full whitespace-normal group ${
-                zone.urgency === "critical" ? "animate-pulse" : ""
-              }`}
+              className="text-lg px-6 sm:px-12 py-7 max-w-full whitespace-normal group"
               asChild
             >
               <Link
