@@ -1,7 +1,7 @@
 // Google Ads conversion tracking via gtag.js
-// Loaded dynamically after cookie consent for "marketing" category
+// Uses Google Consent Mode v2: tag loads always, data collection respects consent
 
-const GA_MEASUREMENT_ID = "AW-XXXXXXXXXX"; // Replace with actual Google Ads ID
+const GA_MEASUREMENT_ID = "AW-691320868";
 
 let gtagLoaded = false;
 
@@ -9,18 +9,40 @@ export function loadGtag() {
   if (gtagLoaded || typeof window === "undefined") return;
   gtagLoaded = true;
 
-  const script = document.createElement("script");
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  script.async = true;
-  document.head.appendChild(script);
-
+  // Set consent defaults BEFORE loading the tag
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
+
+  // Default: deny all until user consents (GDPR-compliant)
+  window.gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    wait_for_update: 500,
+  });
+
+  // Load the gtag.js script
+  const script = document.createElement("script");
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  script.async = true;
+  document.head.appendChild(script);
+
   window.gtag("js", new Date());
   window.gtag("config", GA_MEASUREMENT_ID, { anonymize_ip: true });
+}
+
+export function grantConsent() {
+  if (typeof window === "undefined" || !window.gtag) return;
+  window.gtag("consent", "update", {
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
+    analytics_storage: "granted",
+  });
 }
 
 export function trackConversion(conversionLabel: string) {
@@ -32,7 +54,7 @@ export function trackConversion(conversionLabel: string) {
 
 // Conversion labels — replace with actual values from Google Ads
 export const CONVERSIONS = {
-  assessment_completed: "REPLACE_WITH_LABEL", // Lead: completed Beziehungsanalyse
+  assessment_completed: "vwuNCOnhw_8bEKTw0skC", // Lead: completed Beziehungsanalyse
   booking_submitted: "REPLACE_WITH_LABEL", // Qualified lead: booked a call
 } as const;
 
