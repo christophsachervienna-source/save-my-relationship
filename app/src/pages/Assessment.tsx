@@ -551,7 +551,6 @@ const Assessment = () => {
                 const info = categoryInfo[key];
                 const Icon = info.icon;
                 const scoreInfo = getScoreLabel(score);
-                const tip = getCategoryTip(key, score);
                 return (
                   <div key={key} className="bg-card rounded-xl p-6 shadow-premium">
                     <div className="flex items-center gap-3 mb-3">
@@ -564,9 +563,6 @@ const Assessment = () => {
                     <Progress value={score} className="h-2 mb-2" />
                     <p className="font-body text-sm text-muted-foreground">
                       <span className="font-semibold">{scoreInfo.label}</span> – {scoreInfo.description}
-                    </p>
-                    <p className="font-body text-sm text-foreground/70 mt-2 italic">
-                      {tip}
                     </p>
                   </div>
                 );
