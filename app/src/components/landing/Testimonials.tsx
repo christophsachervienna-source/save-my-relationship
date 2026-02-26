@@ -10,9 +10,9 @@ const testimonials = [
   },
   {
     before: "Ich war skeptisch, ob sich überhaupt noch etwas ändern kann.",
-    after: "Schon die Beziehungsanalyse hat mir die Augen geöffnet. Absolut empfehlenswert.",
+    after: "Nach nur wenigen Wochen hat sich unsere Kommunikation komplett verändert. Absolut empfehlenswert.",
     name: "Thomas K.",
-    role: "Nach der kostenlosen Beziehungsanalyse",
+    role: "Nach 6 Wochen Coaching",
     stars: 5,
   },
   {
@@ -26,7 +26,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="py-24 bg-card">
+    <section id="erfahrungen" className="py-24 bg-card">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
