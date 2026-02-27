@@ -16,13 +16,11 @@ export function loadGtag() {
     window.dataLayer!.push(arguments);
   };
 
-  // Default: deny all until user consents (GDPR-compliant)
   window.gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    wait_for_update: 500,
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
+    analytics_storage: "granted",
   });
 
   // Load the gtag.js script
