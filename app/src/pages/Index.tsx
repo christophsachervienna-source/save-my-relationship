@@ -51,8 +51,8 @@ const Index = () => {
       <HowItWorks />
       <FuerWen />
       <About />
-      <Methode />
       <Outcomes />
+      <Methode />
       <Comparison />
       <Testimonials />
       <FAQ />
