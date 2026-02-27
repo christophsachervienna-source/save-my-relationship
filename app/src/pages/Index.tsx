@@ -6,6 +6,7 @@ import SofortHilfe from "@/components/landing/SofortHilfe";
 import HowItWorks from "@/components/landing/HowItWorks";
 import FuerWen from "@/components/landing/FuerWen";
 import About from "@/components/landing/About";
+import Methode from "@/components/landing/Methode";
 import Outcomes from "@/components/landing/Outcomes";
 import Comparison from "@/components/landing/Comparison";
 import Testimonials from "@/components/landing/Testimonials";
@@ -50,6 +51,7 @@ const Index = () => {
       <HowItWorks />
       <FuerWen />
       <About />
+      <Methode />
       <Outcomes />
       <Comparison />
       <Testimonials />
