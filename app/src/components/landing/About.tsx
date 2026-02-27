@@ -1,4 +1,6 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import coachPhoto from "@/assets/christoph-sacher.jpg";
 
 const credentials = [
@@ -45,7 +47,7 @@ const About = () => {
               ohne Bewertung, mit echtem Verständnis und konkreten Werkzeugen für
               den Alltag.
             </p>
-            <ul className="space-y-4">
+            <ul className="space-y-4 mb-10">
               {credentials.map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />
@@ -53,6 +55,12 @@ const About = () => {
                 </li>
               ))}
             </ul>
+            <Button variant="hero" size="lg" className="text-base px-8 py-6 group" asChild>
+              <Link to="/booking">
+                <Calendar className="w-5 h-5 mr-2" />
+                Kostenloses Erstgespräch buchen
+              </Link>
+            </Button>
           </div>
         </div>
       </div>
