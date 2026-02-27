@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 const SESSION_KEY = "exit_intent_shown";
 
@@ -91,6 +92,16 @@ const ExitIntentPopup = () => {
               >
                 <Link to="/beziehungsanalyse">Beziehungsanalyse starten</Link>
               </Button>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 font-body text-forest-light hover:text-foreground text-sm font-medium transition-colors py-2"
+                onClick={() => trackEvent("exit_intent_whatsapp_clicked")}
+              >
+                <MessageCircle className="w-4 h-4" />
+                Oder schreib mir direkt auf WhatsApp
+              </a>
               <Dialog.Close asChild>
                 <button className="font-body text-muted-foreground hover:text-foreground text-sm transition-colors py-2">
                   Nicht jetzt
