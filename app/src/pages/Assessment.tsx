@@ -610,6 +610,7 @@ const Assessment = () => {
               href="https://wa.me/4367762037179?text=Hallo%20Christoph%2C%20ich%20habe%20gerade%20die%20Beziehungsanalyse%20gemacht%20und%20w%C3%BCrde%20gerne%20mit%20dir%20dar%C3%BCber%20sprechen."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("cta_whatsapp")}
               className="font-body text-primary-foreground/50 hover:text-primary-foreground/70 text-sm mt-3 inline-block transition-colors underline underline-offset-2"
             >
               Oder schreib mir direkt auf WhatsApp

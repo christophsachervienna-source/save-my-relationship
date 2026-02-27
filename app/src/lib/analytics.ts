@@ -11,5 +11,7 @@ export function trackEvent(name: string, data?: Record<string, string>) {
     trackConversion(CONVERSIONS.assessment_completed);
   } else if (name === "booking_submitted") {
     trackConversion(CONVERSIONS.booking_submitted);
+  } else if (name === "cta_whatsapp") {
+    trackConversion(CONVERSIONS.whatsapp_contact);
   }
 }

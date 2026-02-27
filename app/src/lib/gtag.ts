@@ -55,7 +55,8 @@ export function trackConversion(conversionLabel: string) {
 // Conversion labels — replace with actual values from Google Ads
 export const CONVERSIONS = {
   assessment_completed: "vwuNCOnhw_8bEKTw0skC", // Lead: completed Beziehungsanalyse
-  booking_submitted: "REPLACE_WITH_LABEL", // Qualified lead: booked a call
+  booking_submitted: "g845CISk5f8bEKTw0skC", // Qualified lead: booked a call
+  whatsapp_contact: "Bdw-CIek5f8bEKTw0skC", // Contact: WhatsApp click
 } as const;
 
 // Type declarations for window globals
