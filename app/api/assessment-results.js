@@ -64,6 +64,193 @@ function renderNotificationAnswersHtml(detailedAnswers) {
   return html;
 }
 
+function scheduleDate(daysFromNow, hour = 9) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysFromNow);
+  d.setHours(hour, 0, 0, 0);
+  return d.toISOString();
+}
+
+function followUpEmail1(zone, totalScore, DOMAIN) {
+  const isUrgent = zone === "Kritisch" || zone === "Angespannt";
+  return {
+    subject: "Was die meisten in deiner Situation falsch machen",
+    html: `
+      <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
+        <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
+          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Die Beziehung retten</p>
+          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Der Fehler, den fast alle machen</h1>
+        </div>
+
+        <div style="padding: 40px 30px; background: #FAFAF7;">
+          <p style="font-size: 16px; line-height: 1.7;">Hallo,</p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            gestern hast du dein Beziehungs-Assessment gemacht. Dein Ergebnis: <strong>${zone} (${totalScore}%)</strong>.
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            Ich möchte ehrlich mit dir sein: <strong>Die meisten Menschen in deiner Situation machen einen entscheidenden Fehler.</strong>
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            Sie versuchen, ihren Partner zu überzeugen. Mehr reden. Mehr erklären. Mehr beweisen, dass sie sich ändern. Aber das erzeugt Druck — und Druck erzeugt Gegendruck.
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            ${isUrgent
+              ? "Bei deinem Ergebnis ist das besonders gefährlich, weil die Beziehung bereits unter starkem Druck steht. Jeder weitere Tag ohne klare Strategie kann die Distanz vergrößern."
+              : "Auch wenn eure Basis noch da ist — dieser Fehler kann die Distanz langsam, aber stetig vergrößern."
+            }
+          </p>
+
+          <div style="background: white; border-left: 4px solid #C5A572; padding: 20px; border-radius: 0 8px 8px 0; margin: 25px 0;">
+            <p style="font-size: 16px; line-height: 1.7; margin: 0; font-style: italic;">
+              <strong>Was stattdessen hilft:</strong> Hör auf zu drängen. Gib Raum. Nicht aus Gleichgültigkeit — sondern aus Stärke. Das klingt paradox, aber genau das verändert die Dynamik.
+            </p>
+          </div>
+
+          <p style="font-size: 16px; line-height: 1.7;">
+            In einem kostenlosen Erstgespräch zeige ich dir, wie du das in deiner konkreten Situation umsetzt — Schritt für Schritt.
+          </p>
+
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://${DOMAIN}/booking"
+               style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+              Kostenloses Erstgespräch buchen
+            </a>
+          </div>
+
+          <p style="font-size: 16px; line-height: 1.7; color: #666;">
+            Bis bald,<br />Christoph
+          </p>
+        </div>
+
+        <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
+          <p>Die Beziehung retten — mit Christoph Sacher</p>
+          <p>${DOMAIN}</p>
+        </div>
+      </div>
+    `,
+  };
+}
+
+function followUpEmail2(zone, DOMAIN) {
+  return {
+    subject: "Von der Trennung zurück zur Nähe — wie Marco es geschafft hat",
+    html: `
+      <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
+        <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
+          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Klienten-Geschichte</p>
+          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">„Ich dachte, es ist vorbei."</h1>
+        </div>
+
+        <div style="padding: 40px 30px; background: #FAFAF7;">
+          <p style="font-size: 16px; line-height: 1.7;">Hallo,</p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            ich möchte dir heute eine Geschichte erzählen. Von einem Mann, der vor ein paar Monaten genau da stand, wo du vielleicht gerade stehst.
+          </p>
+
+          <div style="background: white; border-radius: 12px; padding: 25px; margin: 25px 0; border: 1px solid #eee;">
+            <p style="font-size: 16px; line-height: 1.7; margin: 0 0 12px;">
+              <strong>Marco (38)</strong> kam zu mir, als seine Frau bereits die Koffer gepackt hatte. „Sie sagt, sie fühlt nichts mehr", hat er mir geschrieben. Er war verzweifelt.
+            </p>
+            <p style="font-size: 16px; line-height: 1.7; margin: 0 0 12px;">
+              In den ersten Wochen haben wir <strong>nicht</strong> an der Beziehung gearbeitet — sondern an ihm. An seiner Reaktion auf den Schmerz. An seiner Kommunikation. An seinem Selbstwert.
+            </p>
+            <p style="font-size: 16px; line-height: 1.7; margin: 0 0 12px;">
+              Das Ergebnis? Seine Frau hat die Koffer wieder ausgepackt. Nicht weil er sie überredet hat — sondern weil er sich verändert hat. Und sie hat es gespürt.
+            </p>
+            <p style="font-size: 16px; line-height: 1.7; margin: 0; font-style: italic; color: #666;">
+              „Christoph hat mir gezeigt, dass ich nicht meine Frau retten muss — sondern zuerst mich selbst." — Marco
+            </p>
+          </div>
+
+          <p style="font-size: 16px; line-height: 1.7;">
+            Marcos Geschichte ist kein Einzelfall. Aber sie ist auch kein Zufall. Es braucht den Mut, sich Hilfe zu holen — und den richtigen Zeitpunkt.
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            <strong>Dein Assessment hat gezeigt: ${zone}.</strong> Das heißt, jetzt ist der richtige Zeitpunkt.
+          </p>
+
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://${DOMAIN}/booking"
+               style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+              Kostenloses Erstgespräch buchen
+            </a>
+          </div>
+
+          <p style="font-size: 16px; line-height: 1.7; color: #666;">
+            Ich freue mich auf dich,<br />Christoph
+          </p>
+        </div>
+
+        <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
+          <p>Die Beziehung retten — mit Christoph Sacher</p>
+          <p>${DOMAIN}</p>
+        </div>
+      </div>
+    `,
+  };
+}
+
+function followUpEmail3(zone, totalScore, DOMAIN) {
+  return {
+    subject: "Letzte Frage: Willst du, dass sich etwas ändert?",
+    html: `
+      <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
+        <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
+          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Eine ehrliche Frage</p>
+          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Willst du, dass sich etwas ändert?</h1>
+        </div>
+
+        <div style="padding: 40px 30px; background: #FAFAF7;">
+          <p style="font-size: 16px; line-height: 1.7;">Hallo,</p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            vor 5 Tagen hast du dein Beziehungs-Assessment gemacht. Dein Ergebnis war <strong>${zone} (${totalScore}%)</strong>.
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            Seitdem ist etwas Zeit vergangen. Und ich möchte dir eine ehrliche Frage stellen:
+          </p>
+
+          <div style="background: #2C2C2C; border-radius: 12px; padding: 30px; margin: 25px 0; text-align: center;">
+            <p style="color: #ffffff; font-size: 20px; line-height: 1.5; margin: 0; font-weight: bold;">
+              Hat sich seit dem Assessment<br />etwas in deiner Beziehung verändert?
+            </p>
+          </div>
+
+          <p style="font-size: 16px; line-height: 1.7;">
+            Wenn die Antwort „Nein" ist — dann wird es auch in den nächsten Wochen nicht besser. Nicht von alleine. Das ist keine Kritik. Das ist die Realität, die ich bei hunderten Paaren gesehen habe.
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            <strong>Die gute Nachricht:</strong> Du musst nicht alles alleine lösen. Ein einziges Gespräch kann reichen, um Klarheit zu bekommen — über deine Situation, deine Optionen, und deinen nächsten Schritt.
+          </p>
+          <p style="font-size: 16px; line-height: 1.7;">
+            Das Erstgespräch ist kostenlos, dauert ca. 20 Minuten und ist komplett unverbindlich. Kein Verkaufsgespräch. Nur du, ich, und deine Situation.
+          </p>
+
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://${DOMAIN}/booking"
+               style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+              Jetzt Erstgespräch buchen
+            </a>
+            <p style="font-size: 13px; color: #999; margin-top: 10px;">Kostenlos · 20 min · Unverbindlich</p>
+          </div>
+
+          <p style="font-size: 16px; line-height: 1.7; color: #666;">
+            Alles Gute für dich und deine Beziehung,<br />Christoph
+          </p>
+
+          <p style="font-size: 13px; line-height: 1.6; color: #999; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+            P.S. Falls du gerade keine Hilfe brauchst — kein Problem. Ich wünsche dir von Herzen, dass es euch gut geht. Diese E-Mail ist die letzte automatische Nachricht von mir.
+          </p>
+        </div>
+
+        <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
+          <p>Die Beziehung retten — mit Christoph Sacher</p>
+          <p>${DOMAIN}</p>
+        </div>
+      </div>
+    `,
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -186,6 +373,42 @@ export default async function handler(req, res) {
         `,
       });
     }
+
+    // Schedule follow-up email sequence (fire-and-forget, don't block response)
+    const scheduleFollowUps = async () => {
+      try {
+        const e1 = followUpEmail1(zone, totalScore, DOMAIN);
+        const e2 = followUpEmail2(zone, DOMAIN);
+        const e3 = followUpEmail3(zone, totalScore, DOMAIN);
+
+        await Promise.allSettled([
+          resend.emails.send({
+            from: `Christoph Sacher <${FROM_EMAIL}>`,
+            to: email,
+            subject: e1.subject,
+            html: e1.html,
+            scheduledAt: scheduleDate(1, 9),
+          }),
+          resend.emails.send({
+            from: `Christoph Sacher <${FROM_EMAIL}>`,
+            to: email,
+            subject: e2.subject,
+            html: e2.html,
+            scheduledAt: scheduleDate(3, 9),
+          }),
+          resend.emails.send({
+            from: `Christoph Sacher <${FROM_EMAIL}>`,
+            to: email,
+            subject: e3.subject,
+            html: e3.html,
+            scheduledAt: scheduleDate(5, 9),
+          }),
+        ]);
+      } catch (scheduleErr) {
+        console.error("Follow-up scheduling failed:", scheduleErr);
+      }
+    };
+    scheduleFollowUps();
 
     res.json({ success: true });
   } catch (err) {
