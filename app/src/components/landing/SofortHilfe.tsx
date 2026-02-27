@@ -1,6 +1,7 @@
 import { MessageCircle, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 
 const SofortHilfe = () => {
   return (
@@ -72,6 +73,7 @@ const SofortHilfe = () => {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("cta_whatsapp")}
               >
                 <MessageCircle className="w-5 h-5 mr-2" />
                 Auf WhatsApp schreiben

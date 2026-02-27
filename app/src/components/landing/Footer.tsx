@@ -1,6 +1,7 @@
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { WHATSAPP_URL } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 
 const Footer = () => {
   return (
@@ -30,6 +31,7 @@ const Footer = () => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("cta_whatsapp")}
               className="font-body text-background/60 hover:text-background text-sm transition-colors"
             >
               Kontakt
