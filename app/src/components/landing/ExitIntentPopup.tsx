@@ -96,7 +96,7 @@ const ExitIntentPopup = () => {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 font-body text-forest-light hover:text-foreground text-sm font-medium transition-colors py-2"
+                className="flex items-center justify-center gap-2 font-body text-[#25D366] hover:text-[#1da851] text-sm font-medium transition-colors py-2"
                 onClick={() => trackEvent("exit_intent_whatsapp_clicked")}
               >
                 <MessageCircle className="w-4 h-4" />
