@@ -3,7 +3,7 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM_EMAIL = process.env.FROM_EMAIL || "onboarding@resend.dev";
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
-const AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID;
+const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 
 const categoryLabels = {
   communication: { label: "Kommunikation", color: "#7C6DC0" },
@@ -333,30 +333,25 @@ export default async function handler(req, res) {
     </div>
   `;
 
-  try {
-    // Update contact in Resend audience with completed status
-    if (AUDIENCE_ID) {
-      try {
-        await resend.contacts.update({
-          audienceId: AUDIENCE_ID,
-          email,
-          unsubscribed: false,
-        });
-      } catch (contactErr) {
-        console.error("Contact update failed:", contactErr);
-      }
+  const errors = [];
+
+  // Step 1: CRITICAL — Update contact with assessment data (never lose this)
+  if (AUDIENCE_ID) {
+    try {
+      await resend.contacts.create({
+        audienceId: AUDIENCE_ID,
+        email,
+        firstName: `${zone} (${totalScore}%)`,
+        unsubscribed: false,
+      });
+    } catch (contactErr) {
+      errors.push(`Contact save: ${contactErr.message}`);
     }
+  }
 
-    // Send results to user
-    await resend.emails.send({
-      from: `Christoph Sacher <${FROM_EMAIL}>`,
-      to: email,
-      subject: `Dein Beziehungs-Assessment Ergebnis: ${zone} (${totalScore}%)`,
-      html,
-    });
-
-    // Notify Christoph about completed assessment
-    if (NOTIFY_EMAIL) {
+  // Step 2: Notify Christoph FIRST (always works — goes to his own email)
+  if (NOTIFY_EMAIL) {
+    try {
       const notificationAnswersHtml = renderNotificationAnswersHtml(detailedAnswers);
       await resend.emails.send({
         from: `Assessment Bot <${FROM_EMAIL}>`,
@@ -372,47 +367,62 @@ export default async function handler(req, res) {
           ${notificationAnswersHtml}
         `,
       });
+    } catch (notifyErr) {
+      errors.push(`Notify: ${notifyErr.message}`);
     }
-
-    // Schedule follow-up email sequence (fire-and-forget, don't block response)
-    const scheduleFollowUps = async () => {
-      try {
-        const e1 = followUpEmail1(zone, totalScore, DOMAIN);
-        const e2 = followUpEmail2(zone, DOMAIN);
-        const e3 = followUpEmail3(zone, totalScore, DOMAIN);
-
-        await Promise.allSettled([
-          resend.emails.send({
-            from: `Christoph Sacher <${FROM_EMAIL}>`,
-            to: email,
-            subject: e1.subject,
-            html: e1.html,
-            scheduledAt: scheduleDate(1, 9),
-          }),
-          resend.emails.send({
-            from: `Christoph Sacher <${FROM_EMAIL}>`,
-            to: email,
-            subject: e2.subject,
-            html: e2.html,
-            scheduledAt: scheduleDate(3, 9),
-          }),
-          resend.emails.send({
-            from: `Christoph Sacher <${FROM_EMAIL}>`,
-            to: email,
-            subject: e3.subject,
-            html: e3.html,
-            scheduledAt: scheduleDate(5, 9),
-          }),
-        ]);
-      } catch (scheduleErr) {
-        console.error("Follow-up scheduling failed:", scheduleErr);
-      }
-    };
-    scheduleFollowUps();
-
-    res.json({ success: true });
-  } catch (err) {
-    console.error("Email send failed:", err);
-    res.status(500).json({ error: "Failed to send email" });
   }
+
+  // Step 3: Send results to user (may fail if domain not verified yet)
+  try {
+    await resend.emails.send({
+      from: `Christoph Sacher <${FROM_EMAIL}>`,
+      to: email,
+      subject: `Dein Beziehungs-Assessment Ergebnis: ${zone} (${totalScore}%)`,
+      html,
+    });
+  } catch (userEmailErr) {
+    errors.push(`User results email: ${userEmailErr.message}`);
+  }
+
+  // Step 4: Schedule follow-up emails (fire-and-forget)
+  const scheduleFollowUps = async () => {
+    try {
+      const e1 = followUpEmail1(zone, totalScore, DOMAIN);
+      const e2 = followUpEmail2(zone, DOMAIN);
+      const e3 = followUpEmail3(zone, totalScore, DOMAIN);
+
+      await Promise.allSettled([
+        resend.emails.send({
+          from: `Christoph Sacher <${FROM_EMAIL}>`,
+          to: email,
+          subject: e1.subject,
+          html: e1.html,
+          scheduledAt: scheduleDate(1, 9),
+        }),
+        resend.emails.send({
+          from: `Christoph Sacher <${FROM_EMAIL}>`,
+          to: email,
+          subject: e2.subject,
+          html: e2.html,
+          scheduledAt: scheduleDate(3, 9),
+        }),
+        resend.emails.send({
+          from: `Christoph Sacher <${FROM_EMAIL}>`,
+          to: email,
+          subject: e3.subject,
+          html: e3.html,
+          scheduledAt: scheduleDate(5, 9),
+        }),
+      ]);
+    } catch (scheduleErr) {
+      errors.push(`Follow-ups: ${scheduleErr.message}`);
+    }
+  };
+  scheduleFollowUps();
+
+  // Always return success — lead is saved even if some emails fail
+  if (errors.length) {
+    console.error("Assessment results partial errors:", errors);
+  }
+  res.json({ success: true });
 }

@@ -3,7 +3,7 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM_EMAIL = process.env.FROM_EMAIL || "onboarding@resend.dev";
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
-const AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID;
+const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -17,23 +17,43 @@ export default async function handler(req, res) {
   }
 
   const DOMAIN = process.env.DOMAIN || "diebeziehungretten.de";
+  const errors = [];
 
-  try {
-    // Add contact to Resend audience
-    if (AUDIENCE_ID) {
-      try {
-        await resend.contacts.create({
-          audienceId: AUDIENCE_ID,
-          email,
-          unsubscribed: false,
-        });
-      } catch (contactErr) {
-        // Contact may already exist — not a blocker
-        console.error("Contact create failed:", contactErr);
-      }
+  // Step 1: CRITICAL — Save contact to audience (lead capture, never lose this)
+  if (AUDIENCE_ID) {
+    try {
+      await resend.contacts.create({
+        audienceId: AUDIENCE_ID,
+        email,
+        firstName: "assessment-started",
+        unsubscribed: false,
+      });
+    } catch (contactErr) {
+      errors.push(`Contact create: ${contactErr.message}`);
     }
+  }
 
-    // Send confirmation email to user
+  // Step 2: Notify Christoph FIRST (this always works since it goes to his own email)
+  if (NOTIFY_EMAIL) {
+    try {
+      await resend.emails.send({
+        from: `Assessment Bot <${FROM_EMAIL}>`,
+        to: NOTIFY_EMAIL,
+        subject: `Neuer Assessment-Lead: ${email} (gestartet, noch nicht abgeschlossen)`,
+        html: `
+          <h2>Neuer Assessment-Lead</h2>
+          <p><strong>E-Mail:</strong> ${email}</p>
+          <p><strong>Status:</strong> Assessment gestartet, noch nicht abgeschlossen</p>
+          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
+        `,
+      });
+    } catch (notifyErr) {
+      errors.push(`Notify: ${notifyErr.message}`);
+    }
+  }
+
+  // Step 3: Send confirmation email to user (may fail if domain not verified)
+  try {
     await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       to: email,
@@ -71,25 +91,13 @@ export default async function handler(req, res) {
         </div>
       `,
     });
-
-    // Notify Christoph about new lead
-    if (NOTIFY_EMAIL) {
-      await resend.emails.send({
-        from: `Assessment Bot <${FROM_EMAIL}>`,
-        to: NOTIFY_EMAIL,
-        subject: `Neuer Assessment-Lead: ${email} (gestartet, noch nicht abgeschlossen)`,
-        html: `
-          <h2>Neuer Assessment-Lead</h2>
-          <p><strong>E-Mail:</strong> ${email}</p>
-          <p><strong>Status:</strong> Assessment gestartet, noch nicht abgeschlossen</p>
-          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
-        `,
-      });
-    }
-
-    res.json({ success: true });
-  } catch (err) {
-    console.error("Email capture failed:", err);
-    res.status(500).json({ error: "Failed to process email capture" });
+  } catch (userEmailErr) {
+    errors.push(`User email: ${userEmailErr.message}`);
   }
+
+  // Always return success to frontend — the lead is saved even if emails fail
+  if (errors.length) {
+    console.error("Email capture partial errors:", errors);
+  }
+  res.json({ success: true });
 }

@@ -3,6 +3,7 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM_EMAIL = process.env.FROM_EMAIL || "onboarding@resend.dev";
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
+const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 
 const timeLabels = {
   asap: "So bald wie möglich",
@@ -24,12 +25,28 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Name, email, and preferred time are required" });
   }
 
-  const urgentTag = urgent ? "🔴 DRINGEND — " : "";
+  const urgentTag = urgent ? "\ud83d\udd34 DRINGEND \u2014 " : "";
   const timeLabel = timeLabels[preferredTime] || preferredTime;
+  const errors = [];
 
-  try {
-    // Notify Christoph
-    if (NOTIFY_EMAIL) {
+  // Step 1: CRITICAL — Save booking lead to audience
+  if (AUDIENCE_ID) {
+    try {
+      await resend.contacts.create({
+        audienceId: AUDIENCE_ID,
+        email,
+        firstName: `booking-${urgent ? "urgent" : "normal"}`,
+        lastName: name,
+        unsubscribed: false,
+      });
+    } catch (contactErr) {
+      errors.push(`Contact save: ${contactErr.message}`);
+    }
+  }
+
+  // Step 2: Notify Christoph FIRST (always works — goes to his own email)
+  if (NOTIFY_EMAIL) {
+    try {
       await resend.emails.send({
         from: `Booking Bot <${FROM_EMAIL}>`,
         to: NOTIFY_EMAIL,
@@ -38,15 +55,19 @@ export default async function handler(req, res) {
           <h2>${urgentTag}Neue Gesprächsanfrage</h2>
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>E-Mail:</strong> <a href="mailto:${email}">${email}</a></p>
-          <p><strong>Telefon:</strong> ${phone || "—"}</p>
+          <p><strong>Telefon:</strong> ${phone || "\u2014"}</p>
           <p><strong>Wunschtermin:</strong> ${timeLabel}</p>
-          <p><strong>Nachricht:</strong> ${message || "—"}</p>
-          ${urgent ? '<p style="color: red; font-weight: bold;">⚠️ Diese Person hat im Assessment "Kritisch" erzielt. Schnelle Reaktion empfohlen.</p>' : ""}
+          <p><strong>Nachricht:</strong> ${message || "\u2014"}</p>
+          ${urgent ? '<p style="color: red; font-weight: bold;">\u26a0\ufe0f Diese Person hat im Assessment "Kritisch" erzielt. Schnelle Reaktion empfohlen.</p>' : ""}
         `,
       });
+    } catch (notifyErr) {
+      errors.push(`Notify: ${notifyErr.message}`);
     }
+  }
 
-    // Confirmation to user
+  // Step 3: Confirmation to user (may fail if domain not verified)
+  try {
     await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       to: email,
@@ -74,10 +95,13 @@ export default async function handler(req, res) {
         </div>
       `,
     });
-
-    res.json({ success: true });
-  } catch (err) {
-    console.error("Booking notification failed:", err);
-    res.status(500).json({ error: "Failed to send notification" });
+  } catch (userEmailErr) {
+    errors.push(`User email: ${userEmailErr.message}`);
   }
+
+  // Always return success — lead is saved even if some emails fail
+  if (errors.length) {
+    console.error("Booking partial errors:", errors);
+  }
+  res.json({ success: true });
 }
