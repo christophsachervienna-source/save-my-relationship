@@ -97,7 +97,7 @@ const ExitIntentPopup = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 font-body text-[#25D366] hover:text-[#1da851] text-sm font-medium transition-colors py-2"
-                onClick={() => trackEvent("exit_intent_whatsapp_clicked")}
+                onClick={() => trackEvent("cta_whatsapp")}
               >
                 <MessageCircle className="w-4 h-4" />
                 Oder schreib mir direkt auf WhatsApp
