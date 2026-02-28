@@ -12,6 +12,10 @@ const WhatsAppButton = () => {
       aria-label="Sofort-Hilfe auf WhatsApp"
       onClick={() => trackEvent("cta_whatsapp")}
     >
+      <span className="relative flex h-2.5 w-2.5">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-urgent opacity-75" />
+        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-urgent" />
+      </span>
       <span className="font-body text-sm font-medium">WhatsApp Sofort-Hilfe</span>
       <div className="w-9 h-9 bg-gold/20 rounded-full flex items-center justify-center group-hover:bg-gold/30 transition-colors">
         <MessageCircle className="w-5 h-5 text-gold" />

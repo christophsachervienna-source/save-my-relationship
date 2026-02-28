@@ -54,6 +54,8 @@
     --cream: 40 33% 97%;
     --cream-dark: 40 30% 90%;
     --warm-gray: 30 10% 60%;
+    --urgent: 0 45% 47%;
+    --urgent-light: 0 40% 95%;
   }
 
   .dark {

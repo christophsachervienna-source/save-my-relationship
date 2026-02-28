@@ -64,6 +64,10 @@ export default {
           DEFAULT: "hsl(var(--cream))",
           dark: "hsl(var(--cream-dark))",
         },
+        urgent: {
+          DEFAULT: "hsl(var(--urgent))",
+          light: "hsl(var(--urgent-light))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

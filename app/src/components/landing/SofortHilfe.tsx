@@ -19,12 +19,12 @@ const SofortHilfe = () => {
 
         <div className="max-w-3xl mx-auto">
           {/* Tip Section */}
-          <div className="bg-card rounded-2xl p-8 md:p-12 shadow-premium border border-border mb-8">
+          <div className="bg-card rounded-2xl p-8 md:p-12 shadow-premium border border-border border-l-4 border-l-urgent mb-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center">
-                <Lightbulb className="w-5 h-5 text-gold" />
+              <div className="w-10 h-10 rounded-xl bg-urgent/10 flex items-center justify-center">
+                <Lightbulb className="w-5 h-5 text-urgent" />
               </div>
-              <p className="font-body text-accent text-sm uppercase tracking-[0.2em]">
+              <p className="font-body text-urgent text-sm uppercase tracking-[0.2em] font-medium">
                 Sofort-Hilfe
               </p>
             </div>
@@ -56,7 +56,7 @@ const SofortHilfe = () => {
           </div>
 
           {/* WhatsApp CTA */}
-          <div className="bg-primary rounded-2xl p-8 md:p-10 text-center">
+          <div className="bg-[hsl(348,38%,28%)] rounded-2xl p-8 md:p-10 text-center border-t-4 border-t-urgent">
             <h3 className="font-display text-xl md:text-2xl text-primary-foreground mb-3">
               Du brauchst jetzt sofort jemanden zum Reden?
             </h3>
