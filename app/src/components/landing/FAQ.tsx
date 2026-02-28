@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -5,7 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const faqs = [
+const faqs: { question: string; answer: ReactNode }[] = [
   {
     question: "Was passiert im kostenlosen Erstgespräch?",
     answer:
@@ -18,8 +19,13 @@ const faqs = [
   },
   {
     question: "Was kostet das Coaching?",
-    answer:
-      "Die Kosten besprechen wir im Erstgespräch, weil das Programm auf deine Situation zugeschnitten wird. Das Erstgespräch selbst ist kostenlos und unverbindlich.",
+    answer: (
+      <>
+        <span className="block mb-2"><strong className="text-foreground">Erstgespräch (15 Min.):</strong> Kostenlos — wir schauen gemeinsam, wo du stehst.</span>
+        <span className="block mb-2"><strong className="text-foreground">Einzelsession (60 Min.):</strong> €150</span>
+        <span className="block">Für nachhaltige Veränderung biete ich auch begleitende Programme über mehrere Monate an — welches Format am besten zu dir passt, besprechen wir im Erstgespräch.</span>
+      </>
+    ),
   },
   {
     question: "Wie schnell sehe ich Ergebnisse?",
