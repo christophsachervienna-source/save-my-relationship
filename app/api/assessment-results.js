@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM_EMAIL = process.env.FROM_EMAIL || "onboarding@resend.dev";
+const FROM_EMAIL = (process.env.FROM_EMAIL || "onboarding@resend.dev").trim();
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
 const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 
@@ -418,7 +418,7 @@ export default async function handler(req, res) {
       errors.push(`Follow-ups: ${scheduleErr.message}`);
     }
   };
-  scheduleFollowUps();
+  await scheduleFollowUps();
 
   // Always return success — lead is saved even if some emails fail
   if (errors.length) {
