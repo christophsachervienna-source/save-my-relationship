@@ -50,6 +50,7 @@ export default async function handler(req, res) {
   try {
     const { error } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
+      replyTo: NOTIFY_EMAIL,
       to: email,
       subject: "Deine Gesprächsanfrage ist eingegangen",
       html: `

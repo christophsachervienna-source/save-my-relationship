@@ -19,6 +19,7 @@ export default async function handler(req, res) {
     // Welcome email to subscriber FIRST (most important)
     const { error: userErr } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
+      replyTo: NOTIFY_EMAIL,
       to: email,
       subject: "Willkommen — dein erster Beziehungsimpuls kommt am Montag",
       html: `

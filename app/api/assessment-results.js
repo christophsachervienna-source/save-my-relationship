@@ -356,6 +356,7 @@ export default async function handler(req, res) {
   try {
     const { error } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
+      replyTo: NOTIFY_EMAIL,
       to: email,
       subject: `Dein Beziehungs-Assessment Ergebnis: ${zone} (${totalScore}%)`,
       html,
@@ -401,6 +402,7 @@ export default async function handler(req, res) {
     // Send follow-up 1 (2nd call this second, after notify)
     const { error: err1 } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
+      replyTo: NOTIFY_EMAIL,
       to: email,
       subject: e1.subject,
       html: e1.html,
@@ -414,6 +416,7 @@ export default async function handler(req, res) {
     const [r2, r3] = await Promise.allSettled([
       resend.emails.send({
         from: `Christoph Sacher <${FROM_EMAIL}>`,
+        replyTo: NOTIFY_EMAIL,
         to: email,
         subject: e2.subject,
         html: e2.html,
@@ -421,6 +424,7 @@ export default async function handler(req, res) {
       }),
       resend.emails.send({
         from: `Christoph Sacher <${FROM_EMAIL}>`,
+        replyTo: NOTIFY_EMAIL,
         to: email,
         subject: e3.subject,
         html: e3.html,
