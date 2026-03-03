@@ -16,22 +16,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Notify Christoph about new subscriber
-    if (NOTIFY_EMAIL) {
-      await resend.emails.send({
-        from: `Newsletter Bot <${FROM_EMAIL}>`,
-        to: NOTIFY_EMAIL,
-        subject: `Neuer Newsletter-Abonnent: ${email}`,
-        html: `
-          <h2>Neuer Newsletter-Abonnent</h2>
-          <p><strong>E-Mail:</strong> ${email}</p>
-          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
-        `,
-      });
-    }
-
-    // Welcome email to subscriber
-    await resend.emails.send({
+    // Welcome email to subscriber FIRST (most important)
+    const { error: userErr } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       to: email,
       subject: "Willkommen — dein erster Beziehungsimpuls kommt am Montag",
@@ -62,6 +48,22 @@ export default async function handler(req, res) {
         </div>
       `,
     });
+    if (userErr) console.error("Newsletter welcome email failed:", userErr);
+
+    // Notify Christoph about new subscriber
+    if (NOTIFY_EMAIL) {
+      const { error: notifyErr } = await resend.emails.send({
+        from: `Newsletter Bot <${FROM_EMAIL}>`,
+        to: NOTIFY_EMAIL,
+        subject: `Neuer Newsletter-Abonnent: ${email}`,
+        html: `
+          <h2>Neuer Newsletter-Abonnent</h2>
+          <p><strong>E-Mail:</strong> ${email}</p>
+          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
+        `,
+      });
+      if (notifyErr) console.error("Newsletter notify failed:", notifyErr);
+    }
 
     res.json({ success: true });
   } catch (err) {

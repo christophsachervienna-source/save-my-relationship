@@ -5,6 +5,8 @@ const FROM_EMAIL = (process.env.FROM_EMAIL || "onboarding@resend.dev").trim();
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
 const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 const timeLabels = {
   asap: "So bald wie möglich",
   "this-week": "Diese Woche",
@@ -44,31 +46,9 @@ export default async function handler(req, res) {
     }
   }
 
-  // Step 2: Notify Christoph FIRST (always works — goes to his own email)
-  if (NOTIFY_EMAIL) {
-    try {
-      await resend.emails.send({
-        from: `Booking Bot <${FROM_EMAIL}>`,
-        to: NOTIFY_EMAIL,
-        subject: `${urgentTag}Neue Gesprächsanfrage: ${name}`,
-        html: `
-          <h2>${urgentTag}Neue Gesprächsanfrage</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>E-Mail:</strong> <a href="mailto:${email}">${email}</a></p>
-          <p><strong>Telefon:</strong> ${phone || "\u2014"}</p>
-          <p><strong>Wunschtermin:</strong> ${timeLabel}</p>
-          <p><strong>Nachricht:</strong> ${message || "\u2014"}</p>
-          ${urgent ? '<p style="color: red; font-weight: bold;">\u26a0\ufe0f Diese Person hat im Assessment "Kritisch" erzielt. Schnelle Reaktion empfohlen.</p>' : ""}
-        `,
-      });
-    } catch (notifyErr) {
-      errors.push(`Notify: ${notifyErr.message}`);
-    }
-  }
-
-  // Step 3: Confirmation to user (may fail if domain not verified)
+  // Step 2: Confirmation to USER FIRST (most important)
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       to: email,
       subject: "Deine Gesprächsanfrage ist eingegangen",
@@ -95,8 +75,35 @@ export default async function handler(req, res) {
         </div>
       `,
     });
+    if (error) errors.push(`User email: ${error.message}`);
   } catch (userEmailErr) {
     errors.push(`User email: ${userEmailErr.message}`);
+  }
+
+  // Rate limit: Resend allows 2 requests/second — wait before 3rd call
+  await sleep(1000);
+
+  // Step 3: Notify Christoph (lower priority than user email)
+  if (NOTIFY_EMAIL) {
+    try {
+      const { error } = await resend.emails.send({
+        from: `Booking Bot <${FROM_EMAIL}>`,
+        to: NOTIFY_EMAIL,
+        subject: `${urgentTag}Neue Gesprächsanfrage: ${name}`,
+        html: `
+          <h2>${urgentTag}Neue Gesprächsanfrage</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>E-Mail:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Telefon:</strong> ${phone || "\u2014"}</p>
+          <p><strong>Wunschtermin:</strong> ${timeLabel}</p>
+          <p><strong>Nachricht:</strong> ${message || "\u2014"}</p>
+          ${urgent ? '<p style="color: red; font-weight: bold;">\u26a0\ufe0f Diese Person hat im Assessment "Kritisch" erzielt. Schnelle Reaktion empfohlen.</p>' : ""}
+        `,
+      });
+      if (error) errors.push(`Notify: ${error.message}`);
+    } catch (notifyErr) {
+      errors.push(`Notify: ${notifyErr.message}`);
+    }
   }
 
   // Always return success — lead is saved even if some emails fail

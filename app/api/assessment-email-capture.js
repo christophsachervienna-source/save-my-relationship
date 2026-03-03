@@ -5,6 +5,8 @@ const FROM_EMAIL = (process.env.FROM_EMAIL || "onboarding@resend.dev").trim();
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
 const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -33,28 +35,9 @@ export default async function handler(req, res) {
     }
   }
 
-  // Step 2: Notify Christoph FIRST (this always works since it goes to his own email)
-  if (NOTIFY_EMAIL) {
-    try {
-      await resend.emails.send({
-        from: `Assessment Bot <${FROM_EMAIL}>`,
-        to: NOTIFY_EMAIL,
-        subject: `Neuer Assessment-Lead: ${email} (gestartet, noch nicht abgeschlossen)`,
-        html: `
-          <h2>Neuer Assessment-Lead</h2>
-          <p><strong>E-Mail:</strong> ${email}</p>
-          <p><strong>Status:</strong> Assessment gestartet, noch nicht abgeschlossen</p>
-          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
-        `,
-      });
-    } catch (notifyErr) {
-      errors.push(`Notify: ${notifyErr.message}`);
-    }
-  }
-
-  // Step 3: Send confirmation email to user (may fail if domain not verified)
+  // Step 2: Send confirmation email to USER FIRST (most important)
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       to: email,
       subject: "Dein Assessment läuft — gleich hast du dein Ergebnis",
@@ -91,8 +74,32 @@ export default async function handler(req, res) {
         </div>
       `,
     });
+    if (error) errors.push(`User email: ${error.message}`);
   } catch (userEmailErr) {
     errors.push(`User email: ${userEmailErr.message}`);
+  }
+
+  // Rate limit: Resend allows 2 requests/second — wait before 3rd call
+  await sleep(1000);
+
+  // Step 3: Notify Christoph (lower priority than user email)
+  if (NOTIFY_EMAIL) {
+    try {
+      const { error } = await resend.emails.send({
+        from: `Assessment Bot <${FROM_EMAIL}>`,
+        to: NOTIFY_EMAIL,
+        subject: `Neuer Assessment-Lead: ${email} (gestartet, noch nicht abgeschlossen)`,
+        html: `
+          <h2>Neuer Assessment-Lead</h2>
+          <p><strong>E-Mail:</strong> ${email}</p>
+          <p><strong>Status:</strong> Assessment gestartet, noch nicht abgeschlossen</p>
+          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
+        `,
+      });
+      if (error) errors.push(`Notify: ${error.message}`);
+    } catch (notifyErr) {
+      errors.push(`Notify: ${notifyErr.message}`);
+    }
   }
 
   // Always return success to frontend — the lead is saved even if emails fail
