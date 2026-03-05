@@ -21,18 +21,22 @@ import ScrollProgress from "@/components/ScrollProgress";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Christoph Sacher – Beziehungscoaching",
+  name: "Christoph Sacher – Paartherapie & Beziehungscoaching",
   description:
-    "Beziehungscoaching mit Herz & Verstand. Kostenlose Beziehungsanalyse in 3 Minuten – für Männer und Frauen.",
-  url: "https://app-one-virid-42.vercel.app",
+    "Paartherapie & Beziehungscoaching mit Christoph Sacher. Paarberatung für Männer und Frauen – einfühlsam, direkt, wirksam.",
+  url: "https://www.diebeziehungretten.de",
   provider: {
     "@type": "Person",
     name: "Christoph Sacher",
-    jobTitle: "Beziehungscoach",
-    email: "office@christophsacher.com",
+    jobTitle: "Beziehungscoach & Paartherapeut",
+    email: "christoph@diebeziehungretten.de",
   },
-  areaServed: { "@type": "Country", name: "AT" },
-  serviceType: "Beziehungscoaching",
+  areaServed: [
+    { "@type": "Country", name: "AT" },
+    { "@type": "Country", name: "DE" },
+    { "@type": "Country", name: "CH" },
+  ],
+  serviceType: ["Paartherapie", "Beziehungscoaching", "Paarberatung"],
 };
 
 const Index = () => {

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import coachPhoto from "@/assets/christoph-sacher.jpg";
 
 const credentials = [
-  "Zertifizierter Beziehungscoach",
+  "Zertifizierter Beziehungscoach & Paartherapeut",
   "Über 500+ begleitete Paare & Einzelpersonen",
   "Einfühlsam, direkt und lösungsorientiert",
   "Für Männer und Frauen gleichermaßen",
@@ -38,9 +38,9 @@ const About = () => {
               <span className="italic text-accent">deiner Beziehung</span>
             </h2>
             <p className="font-body text-muted-foreground text-lg leading-relaxed mb-6">
-              Mein Name ist Christoph Sacher. Ich helfe Menschen dabei, ihre
-              Beziehungen ehrlich zu betrachten, Muster zu erkennen und neue Wege
-              zu finden – ob gemeinsam als Paar oder für sich selbst.
+              Mein Name ist Christoph Sacher. Als Paartherapeut und Beziehungscoach
+              helfe ich Menschen dabei, ihre Beziehungen ehrlich zu betrachten, Muster
+              zu erkennen und neue Wege zu finden – ob gemeinsam als Paar oder für sich selbst.
             </p>
             <p className="font-body text-muted-foreground leading-relaxed mb-8">
               Egal ob Mann oder Frau – in meinem Coaching begegnest du einem Raum

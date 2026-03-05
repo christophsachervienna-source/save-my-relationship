@@ -39,8 +39,8 @@ const PainPoints = () => {
             Wenn die Beziehung zur Belastung wird
           </h2>
           <p className="font-body text-muted-foreground text-lg">
-            Viele Paare kämpfen mit denselben Herausforderungen. Du bist nicht
-            allein – und es gibt einen Weg heraus.
+            Viele Paare kämpfen mit denselben Herausforderungen. Eine
+            Paarberatung kann helfen – du bist nicht allein.
           </p>
         </div>
 
