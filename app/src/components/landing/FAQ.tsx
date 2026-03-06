@@ -8,39 +8,39 @@ import {
 
 const faqs: { question: string; answer: ReactNode }[] = [
   {
-    question: "Was passiert im kostenlosen Erstgespräch?",
+    question: "What happens in the free consultation?",
     answer:
-      "In 15 Minuten schauen wir uns gemeinsam an, wo du gerade stehst und was dich am meisten beschäftigt. Ich gebe dir eine ehrliche Einschätzung, ob und wie ich dir helfen kann — kein Verkaufsgespräch, keine Verpflichtung.",
+      "In 15 minutes, we'll look at where you are right now and what's weighing on you most. I'll give you an honest assessment of whether and how I can help — no sales pitch, no obligation.",
   },
   {
-    question: "Ist das Coaching online oder vor Ort?",
+    question: "Is coaching online or in person?",
     answer:
-      "Alle Sessions finden online per Videocall statt. Das gibt dir maximale Flexibilität — du kannst von überall teilnehmen, egal wo du bist.",
+      "All sessions take place online via video call. This gives you maximum flexibility — you can join from anywhere, no matter where you are.",
   },
   {
-    question: "Was kostet das Coaching?",
+    question: "How much does coaching cost?",
     answer: (
       <>
-        <span className="block mb-2"><strong className="text-foreground">Erstgespräch (15 Min.):</strong> Kostenlos — wir schauen gemeinsam, wo du stehst.</span>
-        <span className="block mb-2"><strong className="text-foreground">Einzelsession (60 Min.):</strong> €150</span>
-        <span className="block">Für nachhaltige Veränderung biete ich auch begleitende Programme über mehrere Monate an — welches Format am besten zu dir passt, besprechen wir im Erstgespräch.</span>
+        <span className="block mb-2"><strong className="text-foreground">Free Consultation (15 min):</strong> Free — we'll look at where you stand together.</span>
+        <span className="block mb-2"><strong className="text-foreground">Single Session (60 min):</strong> €150</span>
+        <span className="block">For lasting change, I also offer guided programs over several months — we'll discuss which format suits you best during the free consultation.</span>
       </>
     ),
   },
   {
-    question: "Wie schnell sehe ich Ergebnisse?",
+    question: "How quickly will I see results?",
     answer:
-      "Viele Klienten berichten bereits nach der ersten Session von einem Aha-Moment und einem anderen Blick auf ihre Situation. Die echte Veränderung beginnt sofort — wenn du bereit bist, sie zuzulassen.",
+      "Many clients report an aha moment and a different perspective on their situation after just the first session. Real change starts immediately — if you're ready to let it in.",
   },
   {
-    question: "Ist das auch für Einzelpersonen — oder nur für Paare?",
+    question: "Is this for individuals too — or only for couples?",
     answer:
-      "Vor allem auch für Einzelpersonen. Du musst nicht warten, bis dein/e Partner/in bereit ist. Oft reicht es, wenn eine Person anfängt, etwas zu verändern — das verändert die gesamte Dynamik der Beziehung.",
+      "Especially for individuals. You don't have to wait until your partner is ready. Often it's enough for one person to start making changes — that shifts the entire dynamic of the relationship.",
   },
   {
-    question: "Was ist der Unterschied zu einer Paartherapie?",
+    question: "What's the difference between this and couples therapy?",
     answer:
-      "Paartherapie schaut oft in die Vergangenheit und analysiert. Coaching schaut nach vorne und handelt. Ich gebe dir einen konkreten Plan, keine endlose Aufarbeitung. Beide Ansätze haben ihren Platz — aber wenn du jetzt Ergebnisse willst, ist Coaching der direktere Weg.",
+      "Couples therapy often looks at the past and analyzes. Coaching looks forward and takes action. I give you a concrete plan, not endless processing. Both approaches have their place — but if you want results now, coaching is the more direct path.",
   },
 ];
 
@@ -50,10 +50,10 @@ const FAQ = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
-            Häufige Fragen
+            Frequently Asked Questions
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
-            Noch Fragen? Hier sind Antworten.
+            Got Questions? Here Are Answers.
           </h2>
         </div>
 

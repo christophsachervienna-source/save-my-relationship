@@ -52,7 +52,7 @@ export function trackConversion(conversionLabel: string) {
 
 // Conversion labels — replace with actual values from Google Ads
 export const CONVERSIONS = {
-  assessment_completed: "vwuNCOnhw_8bEKTw0skC", // Lead: completed Beziehungsanalyse
+  assessment_completed: "vwuNCOnhw_8bEKTw0skC", // Lead: completed Relationship Assessment
   booking_submitted: "g845CISk5f8bEKTw0skC", // Qualified lead: booked a call
   whatsapp_contact: "Bdw-CIek5f8bEKTw0skC", // Contact: WhatsApp click
 } as const;

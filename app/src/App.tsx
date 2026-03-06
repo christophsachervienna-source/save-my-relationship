@@ -20,11 +20,13 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/beziehungsanalyse" element={<Assessment />} />
-          <Route path="/assessment" element={<Navigate to="/beziehungsanalyse" replace />} />
+          <Route path="/assessment" element={<Assessment />} />
+          <Route path="/beziehungsanalyse" element={<Navigate to="/assessment" replace />} />
           <Route path="/booking" element={<Booking />} />
-          <Route path="/impressum" element={<Impressum />} />
-          <Route path="/datenschutz" element={<Datenschutz />} />
+          <Route path="/legal" element={<Impressum />} />
+          <Route path="/impressum" element={<Navigate to="/legal" replace />} />
+          <Route path="/privacy" element={<Datenschutz />} />
+          <Route path="/datenschutz" element={<Navigate to="/privacy" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

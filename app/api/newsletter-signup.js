@@ -21,30 +21,30 @@ export default async function handler(req, res) {
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       replyTo: NOTIFY_EMAIL,
       to: email,
-      subject: "Willkommen — dein erster Beziehungsimpuls kommt am Montag",
+      subject: "Welcome — your first relationship insight arrives Monday",
       html: `
         <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
           <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-            <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Schön, dass du dabei bist!</h1>
+            <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Great to have you here!</h1>
           </div>
           <div style="padding: 40px 30px; background: #FAFAF7;">
             <p style="font-size: 16px; line-height: 1.6;">
-              Ab jetzt bekommst du jeden Montag einen konkreten Impuls für deine
-              Beziehung — kein Blabla, sondern etwas, das du sofort umsetzen kannst.
+              From now on, you'll receive a practical relationship insight every Monday
+              — no fluff, just something you can apply right away.
             </p>
             <p style="font-size: 16px; line-height: 1.6;">
-              In der Zwischenzeit: Wenn du gerade in einer schwierigen Situation
-              steckst, mach das kostenlose
-              <a href="https://${process.env.DOMAIN || "diebeziehungretten.de"}/assessment"
-                 style="color: #C5A572; text-decoration: underline;">Beziehungs-Assessment</a>
-              — es dauert nur 3 Minuten.
+              In the meantime: If you're going through a difficult time right now,
+              take the free
+              <a href="https://${process.env.DOMAIN || "savemyrelationship.org"}/assessment"
+                 style="color: #C5A572; text-decoration: underline;">Relationship Assessment</a>
+              — it only takes 3 minutes.
             </p>
             <p style="font-size: 16px; line-height: 1.6; color: #666;">
-              Bis Montag,<br />Christoph
+              Until Monday,<br />Christoph
             </p>
           </div>
           <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-            <p>Die Beziehung retten — mit Christoph Sacher</p>
+            <p>Save My Relationship — with Christoph Sacher</p>
           </div>
         </div>
       `,
@@ -56,11 +56,11 @@ export default async function handler(req, res) {
       const { error: notifyErr } = await resend.emails.send({
         from: `Newsletter Bot <${FROM_EMAIL}>`,
         to: NOTIFY_EMAIL,
-        subject: `Neuer Newsletter-Abonnent: ${email}`,
+        subject: `New newsletter subscriber: ${email}`,
         html: `
-          <h2>Neuer Newsletter-Abonnent</h2>
-          <p><strong>E-Mail:</strong> ${email}</p>
-          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
+          <h2>New Newsletter Subscriber</h2>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Timestamp:</strong> ${new Date().toLocaleString("en-US", { timeZone: "Europe/Vienna" })}</p>
         `,
       });
       if (notifyErr) console.error("Newsletter notify failed:", notifyErr);

@@ -12,10 +12,10 @@ const Impressum = () => {
             onClick={() => navigate("/")}
             className="font-body text-primary-foreground/60 hover:text-primary-foreground text-sm mb-4 flex items-center gap-1 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> Zurück
+            <ArrowLeft className="w-4 h-4" /> Back
           </button>
           <h1 className="font-display text-3xl text-primary-foreground">
-            Impressum
+            Legal Notice
           </h1>
         </div>
       </div>
@@ -24,38 +24,38 @@ const Impressum = () => {
         <div className="prose prose-sm font-body text-muted-foreground space-y-6">
           <section>
             <h2 className="font-display text-xl text-foreground">
-              Angaben gemäß § 5 TMG
+              Service Provider
             </h2>
             <p>
               Christoph Sacher
               <br />
-              Beziehungscoaching
+              Relationship Coaching
               <br />
-              Carrer l'Esperança, 32
+              Carrer l'Esperanca, 32
               <br />
               07590 Cala Agulla, Illes Balears
               <br />
-              Spanien
+              Spain
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl text-foreground">Kontakt</h2>
+            <h2 className="font-display text-xl text-foreground">Contact</h2>
             <p>
-              E-Mail: office@christophsacher.com
+              Email: office@christophsacher.com
               <br />
-              Telefon: +43 677 620 37 179
+              Phone: +43 677 620 37 179
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+              Responsible for Content
             </h2>
             <p>
               Christoph Sacher
               <br />
-              Carrer l'Esperança, 32
+              Carrer l'Esperanca, 32
               <br />
               07590 Cala Agulla, Illes Balears
             </p>
@@ -63,32 +63,30 @@ const Impressum = () => {
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              Haftungsausschluss
+              Disclaimer
             </h2>
             <p>
-              Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt.
-              Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte
-              kann jedoch keine Gewähr übernommen werden.
+              The content of this website has been created with the utmost care.
+              However, no guarantee can be given for the accuracy, completeness,
+              or timeliness of the content.
             </p>
             <p>
-              Als Diensteanbieter bin ich gemäß § 7 Abs. 1 TMG für eigene
-              Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
-              verantwortlich. Nach §§ 8 bis 10 TMG bin ich als
-              Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
-              gespeicherte fremde Informationen zu überwachen.
+              As the service provider, I am responsible for my own content on
+              these pages in accordance with applicable law. However, I am not
+              obligated to monitor transmitted or stored third-party information
+              or to investigate circumstances that indicate unlawful activity.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              Urheberrecht
+              Copyright
             </h2>
             <p>
-              Die durch den Seitenbetreiber erstellten Inhalte und Werke auf
-              diesen Seiten unterliegen dem österreichischen Urheberrecht. Die
-              Vervielfältigung, Bearbeitung, Verbreitung und jede Art der
-              Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der
-              schriftlichen Zustimmung des Autors.
+              The content and works on these pages created by the site operator
+              are subject to copyright law. Reproduction, editing, distribution,
+              and any kind of use beyond the limits of copyright law require the
+              written consent of the author.
             </p>
           </section>
         </div>

@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 import coachPhoto from "@/assets/christoph-sacher.jpg";
 
 const credentials = [
-  "Zertifizierter Beziehungscoach & Paartherapeut",
-  "Über 500+ begleitete Paare & Einzelpersonen",
-  "Einfühlsam, direkt und lösungsorientiert",
-  "Für Männer und Frauen gleichermaßen",
+  "Certified Relationship Coach & Couples Therapist",
+  "Over 500+ couples & individuals guided",
+  "Empathetic, direct, and solution-oriented",
+  "For men and women equally",
 ];
 
 const About = () => {
@@ -20,7 +20,7 @@ const About = () => {
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-premium">
               <img
                 src={coachPhoto}
-                alt="Christoph Sacher — Beziehungscoach"
+                alt="Christoph Sacher — Relationship Coach"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -31,21 +31,21 @@ const About = () => {
           {/* Content */}
           <div>
             <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
-              Über mich
+              About Me
             </p>
             <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
-              Ich glaube an die Kraft <br />
-              <span className="italic text-accent">deiner Beziehung</span>
+              I believe in the power <br />
+              <span className="italic text-accent">of your relationship</span>
             </h2>
             <p className="font-body text-muted-foreground text-lg leading-relaxed mb-6">
-              Mein Name ist Christoph Sacher. Als Paartherapeut und Beziehungscoach
-              helfe ich Menschen dabei, ihre Beziehungen ehrlich zu betrachten, Muster
-              zu erkennen und neue Wege zu finden – ob gemeinsam als Paar oder für sich selbst.
+              My name is Christoph Sacher. As a couples therapist and relationship coach,
+              I help people take an honest look at their relationships, recognize patterns,
+              and find new paths forward — whether together as a couple or on their own.
             </p>
             <p className="font-body text-muted-foreground leading-relaxed mb-8">
-              Egal ob Mann oder Frau – in meinem Coaching begegnest du einem Raum
-              ohne Bewertung, mit echtem Verständnis und konkreten Werkzeugen für
-              den Alltag.
+              Whether you're a man or a woman — in my coaching you'll find a space
+              without judgment, with genuine understanding and practical tools for
+              everyday life.
             </p>
             <ul className="space-y-4 mb-10">
               {credentials.map((item) => (
@@ -58,7 +58,7 @@ const About = () => {
             <Button variant="hero" size="lg" className="text-base px-8 py-6 group" asChild>
               <Link to="/booking">
                 <Calendar className="w-5 h-5 mr-2" />
-                Kostenloses Erstgespräch buchen
+                Book a Free Consultation
               </Link>
             </Button>
           </div>

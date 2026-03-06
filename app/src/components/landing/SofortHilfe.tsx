@@ -10,10 +10,9 @@ const SofortHilfe = () => {
         {/* Bridge text */}
         <div className="text-center py-12">
           <p className="font-body text-muted-foreground text-lg max-w-xl mx-auto">
-            Egal wo du gerade stehst — der erste Schritt ist oft der schwerste.
-            Hier ist etwas, das du{" "}
-            <span className="text-foreground font-medium">sofort</span> tun
-            kannst:
+            No matter where you are right now — the first step is often the hardest.
+            Here's something you can do{" "}
+            <span className="text-foreground font-medium">right now</span>:
           </p>
         </div>
 
@@ -25,32 +24,31 @@ const SofortHilfe = () => {
                 <Lightbulb className="w-5 h-5 text-urgent" />
               </div>
               <p className="font-body text-urgent text-sm uppercase tracking-[0.2em] font-medium">
-                Sofort-Hilfe
+                Immediate Help
               </p>
             </div>
 
             <h2 className="font-display text-2xl md:text-3xl text-foreground mb-6">
-              Bevor wir starten — ein Tipp, der sofort hilft:
+              Before we start — a tip that helps right away:
             </h2>
 
             <div className="space-y-4 font-body text-muted-foreground text-base leading-relaxed">
               <p>
-                Wenn du gerade in einer Beziehungskrise steckst, machst du
-                wahrscheinlich einen entscheidenden Fehler: Du versuchst,
-                deinen Partner / deine Partnerin zu{" "}
+                If you're in a relationship crisis right now, you're
+                probably making one crucial mistake: You're trying to{" "}
                 <span className="text-foreground font-semibold">
-                  überzeugen
-                </span>
-                . Mehr reden, mehr erklären, mehr beweisen. Aber das erzeugt
-                Druck — und Druck erzeugt Gegendruck.
+                  convince
+                </span>{" "}
+                your partner. More talking, more explaining, more proving.
+                But that creates pressure — and pressure creates resistance.
               </p>
               <p className="text-foreground font-semibold text-lg">
-                Was stattdessen hilft: Hör auf zu drängen. Gib Raum.
+                What actually helps: Stop pushing. Give space.
               </p>
               <p>
-                Nicht aus Gleichgültigkeit — sondern aus Stärke. Das ist
-                kontraintuitiv, aber es ist der erste Schritt, der wirklich
-                etwas verändert.
+                Not out of indifference — but from a place of strength. It's
+                counterintuitive, but it's the first step that actually
+                changes things.
               </p>
             </div>
           </div>
@@ -58,10 +56,10 @@ const SofortHilfe = () => {
           {/* WhatsApp CTA */}
           <div className="bg-[hsl(348,38%,28%)] rounded-2xl p-8 md:p-10 text-center border-t-4 border-t-urgent">
             <h3 className="font-display text-xl md:text-2xl text-primary-foreground mb-3">
-              Du brauchst jetzt sofort jemanden zum Reden?
+              Need someone to talk to right now?
             </h3>
             <p className="font-body text-primary-foreground/60 mb-6">
-              Schreib mir direkt auf WhatsApp — ich antworte persönlich.
+              Message me directly on WhatsApp — I respond personally.
             </p>
             <Button
               variant="hero"
@@ -76,11 +74,11 @@ const SofortHilfe = () => {
                 onClick={() => trackEvent("cta_whatsapp")}
               >
                 <MessageCircle className="w-5 h-5 mr-2" />
-                Auf WhatsApp schreiben
+                Message me on WhatsApp
               </a>
             </Button>
             <p className="font-body text-primary-foreground/40 text-sm mt-4">
-              Kostenlos & unverbindlich
+              Free & no obligation
             </p>
           </div>
         </div>

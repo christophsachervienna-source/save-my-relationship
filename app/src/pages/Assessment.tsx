@@ -29,124 +29,124 @@ const questions: Question[] = [
   {
     id: 1,
     category: "communication",
-    text: "Wie oft sprecht ihr offen über eure Gefühle?",
+    text: "How often do you openly talk about your feelings?",
     options: [
-      { value: "1", label: "Kaum bis gar nicht", score: 1 },
-      { value: "2", label: "Selten, nur bei Problemen", score: 2 },
-      { value: "3", label: "Ab und zu, wenn es passt", score: 3 },
-      { value: "4", label: "Regelmäßig und offen", score: 4 },
+      { value: "1", label: "Hardly ever or not at all", score: 1 },
+      { value: "2", label: "Rarely, only when there's a problem", score: 2 },
+      { value: "3", label: "Sometimes, when the moment feels right", score: 3 },
+      { value: "4", label: "Regularly and openly", score: 4 },
     ],
   },
   {
     id: 2,
     category: "communication",
-    text: "Wie löst ihr typischerweise Konflikte?",
+    text: "How do you typically resolve conflicts?",
     options: [
-      { value: "1", label: "Einer schweigt, der andere explodiert", score: 1 },
-      { value: "2", label: "Wir streiten laut und verletzend", score: 2 },
-      { value: "3", label: "Wir versuchen zu reden, drehen uns aber im Kreis", score: 3 },
-      { value: "4", label: "Wir finden meistens eine Lösung zusammen", score: 4 },
+      { value: "1", label: "One shuts down, the other explodes", score: 1 },
+      { value: "2", label: "We argue loudly and say hurtful things", score: 2 },
+      { value: "3", label: "We try to talk, but end up going in circles", score: 3 },
+      { value: "4", label: "We usually find a solution together", score: 4 },
     ],
   },
   {
     id: 3,
     category: "communication",
-    text: "Fühlst du dich von deinem Partner / deiner Partnerin gehört?",
+    text: "Do you feel heard by your partner?",
     options: [
-      { value: "1", label: "Nein, ich fühle mich oft ignoriert", score: 1 },
-      { value: "2", label: "Manchmal, aber nicht genug", score: 2 },
-      { value: "3", label: "Meistens schon", score: 3 },
-      { value: "4", label: "Ja, wir hören einander wirklich zu", score: 4 },
+      { value: "1", label: "No, I often feel ignored", score: 1 },
+      { value: "2", label: "Sometimes, but not enough", score: 2 },
+      { value: "3", label: "Most of the time", score: 3 },
+      { value: "4", label: "Yes, we truly listen to each other", score: 4 },
     ],
   },
   {
     id: 4,
     category: "communication",
-    text: "Wie reagierst du, wenn dein/e Partner/in etwas anspricht, das dich stört?",
+    text: "How do you react when your partner brings up something that bothers you?",
     options: [
-      { value: "1", label: "Ich gehe sofort in die Defensive", score: 1 },
-      { value: "2", label: "Ich werde still und ziehe mich zurück", score: 2 },
-      { value: "3", label: "Ich versuche zuzuhören, finde es aber schwer", score: 3 },
-      { value: "4", label: "Ich höre aktiv zu und versuche zu verstehen", score: 4 },
+      { value: "1", label: "I immediately get defensive", score: 1 },
+      { value: "2", label: "I go quiet and withdraw", score: 2 },
+      { value: "3", label: "I try to listen, but find it hard", score: 3 },
+      { value: "4", label: "I actively listen and try to understand", score: 4 },
     ],
   },
   // Intimacy (3 questions)
   {
     id: 5,
     category: "intimacy",
-    text: "Wie würdest du die emotionale Nähe in eurer Beziehung beschreiben?",
+    text: "How would you describe the emotional closeness in your relationship?",
     options: [
-      { value: "1", label: "Wir fühlen uns wie Fremde", score: 1 },
-      { value: "2", label: "Die Verbindung ist schwächer geworden", score: 2 },
-      { value: "3", label: "Grundsätzlich da, aber ausbaufähig", score: 3 },
-      { value: "4", label: "Wir sind emotional eng verbunden", score: 4 },
+      { value: "1", label: "We feel like strangers", score: 1 },
+      { value: "2", label: "The connection has grown weaker", score: 2 },
+      { value: "3", label: "It's there, but could be stronger", score: 3 },
+      { value: "4", label: "We're emotionally close and connected", score: 4 },
     ],
   },
   {
     id: 6,
     category: "intimacy",
-    text: "Wie oft zeigt ihr euch gegenseitig Zuneigung im Alltag?",
+    text: "How often do you show each other affection in everyday life?",
     options: [
-      { value: "1", label: "Fast nie", score: 1 },
-      { value: "2", label: "Selten, nur wenn es ‚nötig' ist", score: 2 },
-      { value: "3", label: "Manchmal, könnte aber mehr sein", score: 3 },
-      { value: "4", label: "Regelmäßig – kleine Gesten gehören dazu", score: 4 },
+      { value: "1", label: "Almost never", score: 1 },
+      { value: "2", label: "Rarely, only when it feels 'necessary'", score: 2 },
+      { value: "3", label: "Sometimes, but it could be more", score: 3 },
+      { value: "4", label: "Regularly — small gestures are part of our routine", score: 4 },
     ],
   },
   {
     id: 7,
     category: "intimacy",
-    text: "Verbringt ihr bewusst Quality Time miteinander?",
+    text: "Do you intentionally spend quality time together?",
     options: [
-      { value: "1", label: "Nein, jeder lebt sein eigenes Leben", score: 1 },
-      { value: "2", label: "Sehr selten, der Alltag frisst alles auf", score: 2 },
-      { value: "3", label: "Wir versuchen es, aber es klappt nicht immer", score: 3 },
-      { value: "4", label: "Ja, das ist uns wichtig und wir tun es regelmäßig", score: 4 },
+      { value: "1", label: "No, we each live our own life", score: 1 },
+      { value: "2", label: "Very rarely — everyday life takes over", score: 2 },
+      { value: "3", label: "We try, but it doesn't always work out", score: 3 },
+      { value: "4", label: "Yes, it matters to us and we do it regularly", score: 4 },
     ],
   },
   // Trust (4 questions)
   {
     id: 8,
     category: "trust",
-    text: "Wie sehr vertraust du deinem Partner / deiner Partnerin?",
+    text: "How much do you trust your partner?",
     options: [
-      { value: "1", label: "Kaum noch – es gab zu viele Enttäuschungen", score: 1 },
-      { value: "2", label: "Wenig – ich bin oft misstrauisch", score: 2 },
-      { value: "3", label: "Grundsätzlich ja, aber mit Vorbehalten", score: 3 },
-      { value: "4", label: "Voll und ganz", score: 4 },
+      { value: "1", label: "Barely — there have been too many disappointments", score: 1 },
+      { value: "2", label: "Not much — I'm often suspicious", score: 2 },
+      { value: "3", label: "Generally yes, but with reservations", score: 3 },
+      { value: "4", label: "Completely", score: 4 },
     ],
   },
   {
     id: 9,
     category: "trust",
-    text: "Kannst du in der Beziehung verletzlich sein?",
+    text: "Can you be vulnerable in your relationship?",
     options: [
-      { value: "1", label: "Nein, das fühlt sich zu unsicher an", score: 1 },
-      { value: "2", label: "Ich versuche es, habe aber Angst", score: 2 },
-      { value: "3", label: "Manchmal, wenn die Situation passt", score: 3 },
-      { value: "4", label: "Ja, ich kann mich zeigen wie ich bin", score: 4 },
+      { value: "1", label: "No, it feels too unsafe", score: 1 },
+      { value: "2", label: "I try, but I'm afraid", score: 2 },
+      { value: "3", label: "Sometimes, when the situation feels right", score: 3 },
+      { value: "4", label: "Yes, I can show up as I truly am", score: 4 },
     ],
   },
   {
     id: 10,
     category: "trust",
-    text: "Fühlst du dich in der Beziehung sicher und geborgen?",
+    text: "Do you feel safe and secure in your relationship?",
     options: [
-      { value: "1", label: "Nein, ich lebe in ständiger Unsicherheit", score: 1 },
-      { value: "2", label: "Nicht wirklich", score: 2 },
-      { value: "3", label: "Teils-teils", score: 3 },
-      { value: "4", label: "Ja, absolut", score: 4 },
+      { value: "1", label: "No, I live in constant uncertainty", score: 1 },
+      { value: "2", label: "Not really", score: 2 },
+      { value: "3", label: "Partly", score: 3 },
+      { value: "4", label: "Yes, absolutely", score: 4 },
     ],
   },
   {
     id: 11,
     category: "trust",
-    text: "Wie geht ihr mit den Bedürfnissen des anderen um?",
+    text: "How do you handle each other's needs?",
     options: [
-      { value: "1", label: "Wir kennen sie nicht einmal", score: 1 },
-      { value: "2", label: "Wir wissen davon, gehen aber kaum darauf ein", score: 2 },
-      { value: "3", label: "Wir versuchen es, stoßen aber an Grenzen", score: 3 },
-      { value: "4", label: "Wir nehmen sie ernst und handeln danach", score: 4 },
+      { value: "1", label: "We don't even know what they are", score: 1 },
+      { value: "2", label: "We're aware of them, but rarely address them", score: 2 },
+      { value: "3", label: "We try, but keep hitting walls", score: 3 },
+      { value: "4", label: "We take them seriously and act on them", score: 4 },
     ],
   },
 ];
@@ -154,9 +154,9 @@ const questions: Question[] = [
 const EMAIL_CAPTURE_AFTER_QUESTION = 5; // Show email capture after question index 5 (6th question)
 
 const categoryInfo = {
-  communication: { label: "Kommunikation", icon: MessageCircle, color: "text-accent" },
-  intimacy: { label: "Nähe & Intimität", icon: Heart, color: "text-gold" },
-  trust: { label: "Vertrauen & Sicherheit", icon: Shield, color: "text-forest-light" },
+  communication: { label: "Communication", icon: MessageCircle, color: "text-accent" },
+  intimacy: { label: "Closeness & Intimacy", icon: Heart, color: "text-gold" },
+  trust: { label: "Trust & Security", icon: Shield, color: "text-forest-light" },
 };
 
 const API_BASE = "";
@@ -165,22 +165,22 @@ const STORAGE_KEY = "assessment_state";
 
 const getCategoryTip = (category: "communication" | "intimacy" | "trust", score: number): string => {
   if (category === "communication") {
-    if (score < 35) return "Versucht eine Regel einzuführen: 10 Minuten am Tag nur zuhören, ohne zu antworten.";
-    if (score < 55) return "Nehmt euch vor, bei Konflikten zuerst die Position des anderen in eigenen Worten zusammenzufassen.";
-    if (score < 75) return "Führt ein wöchentliches 'Check-in' ein, bei dem ihr offen über eure Woche sprecht.";
-    return "Weiter so — achtet darauf, diese Basis aktiv zu pflegen.";
+    if (score < 35) return "Try introducing a rule: 10 minutes a day of just listening, without responding.";
+    if (score < 55) return "Before reacting in conflicts, try summarizing your partner's position in your own words first.";
+    if (score < 75) return "Start a weekly check-in where you openly talk about how your week went.";
+    return "Keep it up — make sure to actively maintain this foundation.";
   }
   if (category === "intimacy") {
-    if (score < 35) return "Beginnt mit einer kleinen täglichen Geste — ein bewusstes 'Wie geht's dir?' kann den Anfang machen.";
-    if (score < 55) return "Plant bewusst einen gemeinsamen Abend pro Woche — ohne Handy.";
-    if (score < 75) return "Probiert etwas Neues zusammen aus — gemeinsame Erlebnisse stärken die Verbindung.";
-    return "Eure Nähe ist spürbar. Achtet darauf, sie auch im stressigen Alltag zu bewahren.";
+    if (score < 35) return "Start with one small daily gesture — a genuine 'How are you?' can be a powerful beginning.";
+    if (score < 55) return "Plan one intentional evening together per week — no phones.";
+    if (score < 75) return "Try something new together — shared experiences strengthen the bond.";
+    return "Your closeness is palpable. Make sure to protect it even during stressful times.";
   }
   // trust
-  if (score < 35) return "Vertrauensaufbau beginnt mit kleinen, verlässlichen Versprechen — haltet sie konsequent ein.";
-  if (score < 55) return "Sprecht offen über eure Unsicherheiten — Verletzlichkeit zeigen stärkt die Verbindung.";
-  if (score < 75) return "Achtet darauf, dem anderen bewusst den Benefit of the Doubt zu geben.";
-  return "Weiter so — achtet darauf, diese Basis aktiv zu pflegen.";
+  if (score < 35) return "Rebuilding trust starts with small, reliable promises — keep them consistently.";
+  if (score < 55) return "Talk openly about your insecurities — showing vulnerability strengthens the connection.";
+  if (score < 75) return "Make a conscious effort to give each other the benefit of the doubt.";
+  return "Keep it up — make sure to actively maintain this foundation.";
 };
 
 const Assessment = () => {
@@ -346,45 +346,45 @@ const Assessment = () => {
   };
 
   const getScoreLabel = (score: number) => {
-    if (score < 65) return { label: "Kritisch", description: "Hier liegt dringender Handlungsbedarf." };
-    if (score < 75) return { label: "Angespannt", description: "Es gibt deutliche Herausforderungen." };
-    if (score < 85) return { label: "Wackelig", description: "Es gibt spürbare Risse — handelt jetzt." };
-    return { label: "Stabil", description: "Gute Grundlage — aber bleibt nicht stehen." };
+    if (score < 65) return { label: "Critical", description: "This needs urgent attention." };
+    if (score < 75) return { label: "Strained", description: "There are significant challenges." };
+    if (score < 85) return { label: "Shaky", description: "There are visible cracks — act now." };
+    return { label: "Stable", description: "Solid foundation — but don't stop here." };
   };
 
   const getZoneMessage = (score: number) => {
     if (score < 65) {
       return {
-        headline: "Deine Beziehung steht auf der Kippe.",
-        body: "Ohne Veränderung wird sich die Situation in den nächsten Wochen weiter verschärfen. Aber du bist hier — das zeigt, dass du bereit bist. Jetzt zählt jeder Tag.",
-        cta: "Lass uns diese Woche noch sprechen",
-        ctaSub: "Sofort-Termin sichern — ich melde mich innerhalb von 24 Stunden bei dir.",
+        headline: "Your relationship is at a tipping point.",
+        body: "Without change, things will get worse in the coming weeks. But you're here — that shows you're ready. Every day counts now.",
+        cta: "Let's talk this week",
+        ctaSub: "Secure an immediate appointment — I'll get back to you within 24 hours.",
         urgency: "critical" as const,
       };
     }
     if (score < 75) {
       return {
-        headline: "Es gibt ernste Risse — aber die Grundlage ist noch da.",
-        body: "Die Probleme werden sich ohne aktives Handeln nicht von alleine lösen. Du brauchst jetzt einen klaren nächsten Schritt.",
-        cta: "Kostenloses Erstgespräch buchen",
-        ctaSub: "15 Minuten, die den Unterschied machen können.",
+        headline: "There are serious cracks — but the foundation is still there.",
+        body: "These problems won't resolve themselves without deliberate action. You need a clear next step right now.",
+        cta: "Book a Free Consultation",
+        ctaSub: "15 minutes that could make all the difference.",
         urgency: "high" as const,
       };
     }
     if (score < 85) {
       return {
-        headline: "Eure Beziehung hat Potenzial — lass uns daran arbeiten.",
-        body: "Du hast es früh erkannt. Das ist deine Chance. Viele warten, bis es zu spät ist. Du nicht. Das ist bereits ein Zeichen von Stärke.",
-        cta: "Erstgespräch vereinbaren",
-        ctaSub: "Gemeinsam finden wir heraus, wie ihr euer Potenzial voll ausschöpft.",
+        headline: "Your relationship has potential — let's work on it.",
+        body: "You caught it early. That's your advantage. Most people wait until it's too late. You didn't. That's already a sign of strength.",
+        cta: "Book a Consultation",
+        ctaSub: "Together we'll figure out how to unlock your full potential.",
         urgency: "moderate" as const,
       };
     }
     return {
-      headline: "Ihr seid auf einem guten Weg — lasst uns ihn festigen.",
-      body: "Eure Beziehung zeigt Stärke. Ein Coaching kann euch helfen, das Level zu halten und weiter zu wachsen.",
-      cta: "Coaching-Gespräch buchen",
-      ctaSub: "Für Paare, die das Beste aus ihrer Beziehung herausholen wollen.",
+      headline: "You're on a good path — let's solidify it.",
+      body: "Your relationship shows real strength. Coaching can help you maintain this level and keep growing.",
+      cta: "Book a Coaching Session",
+      ctaSub: "For couples who want to get the most out of their relationship.",
       urgency: "low" as const,
     };
   };
@@ -406,7 +406,7 @@ const Assessment = () => {
           questionId: q.id,
           category: q.category,
           questionText: q.text,
-          selectedLabel: selectedOption?.label || "Keine Antwort",
+          selectedLabel: selectedOption?.label || "No answer",
           score: selectedOption?.score || 0,
           maxScore: 4,
         };
@@ -447,13 +447,13 @@ const Assessment = () => {
               onClick={() => navigate("/")}
               className="font-body text-primary-foreground/60 hover:text-primary-foreground text-sm mb-4 flex items-center gap-1 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" /> Zurück
+              <ArrowLeft className="w-4 h-4" /> Back
             </button>
             <p className="font-body text-gold text-sm uppercase tracking-[0.25em] mb-2">
-              Beziehungsanalyse
-  </p>
+              Relationship Assessment
+            </p>
             <h1 className="font-display text-2xl md:text-3xl text-primary-foreground">
-              Finde heraus, wo deine Beziehung steht
+              Find out where your relationship stands
             </h1>
           </div>
         </div>
@@ -468,18 +468,18 @@ const Assessment = () => {
               <Mail className="w-8 h-8 text-gold" />
             </div>
             <h2 className="font-display text-xl md:text-2xl text-foreground mb-4">
-              Fast geschafft — noch ein paar Fragen.
+              Almost there — just a few more questions.
             </h2>
             <p className="font-body text-muted-foreground text-base leading-relaxed max-w-md mx-auto">
-              Gib deine E-Mail-Adresse ein, damit wir dir dein persönliches
-              Ergebnis mit konkreten Empfehlungen zuschicken können.
+              Enter your email address so we can send you your personalized
+              results with specific recommendations.
             </p>
           </div>
 
           <div className="max-w-sm mx-auto space-y-4">
             <Input
               type="email"
-              placeholder="deine@email.de"
+              placeholder="your@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onKeyDown={(e) => {
@@ -495,14 +495,14 @@ const Assessment = () => {
               disabled={!email.trim() || !email.includes("@")}
               className="w-full"
             >
-              Weiter
+              Next
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </div>
 
           <div className="flex items-center justify-start mt-10">
             <Button variant="ghost" onClick={handleBack} className="font-body">
-              <ArrowLeft className="w-4 h-4 mr-2" /> Zurück
+              <ArrowLeft className="w-4 h-4 mr-2" /> Back
             </Button>
           </div>
         </div>
@@ -522,11 +522,11 @@ const Assessment = () => {
         <div className="bg-primary py-8">
           <div className="container mx-auto px-6 text-center">
             <p className="font-body text-gold text-sm uppercase tracking-[0.25em] mb-2">
-              Dein Ergebnis
+              Your Results
             </p>
             <h1 className="font-display text-3xl md:text-4xl text-primary-foreground">
-              Beziehungsanalyse
-  </h1>
+              Relationship Assessment
+            </h1>
           </div>
         </div>
 
@@ -575,13 +575,13 @@ const Assessment = () => {
             {zone.urgency === "critical" && (
               <div className="inline-flex items-center gap-2 bg-red-500/20 text-red-200 px-4 py-2 rounded-full text-sm font-body mb-4">
                 <AlertTriangle className="w-4 h-4" />
-                Dringend
+                Urgent
               </div>
             )}
             {zone.urgency === "high" && (
               <div className="inline-flex items-center gap-2 bg-gold/20 text-gold-light px-4 py-2 rounded-full text-sm font-body mb-4">
                 <Clock className="w-4 h-4" />
-                Jetzt handeln
+                Act Now
               </div>
             )}
             <h3 className="font-display text-2xl text-primary-foreground mb-4">
@@ -607,19 +607,19 @@ const Assessment = () => {
               {zone.ctaSub}
             </p>
             <a
-              href="https://wa.me/4367762037179?text=Hallo%20Christoph%2C%20ich%20habe%20gerade%20die%20Beziehungsanalyse%20gemacht%20und%20w%C3%BCrde%20gerne%20mit%20dir%20dar%C3%BCber%20sprechen."
+              href="https://wa.me/4367762037179?text=Hi%20Christoph%2C%20I%20just%20took%20the%20Relationship%20Assessment%20and%20I%27d%20love%20to%20talk%20about%20my%20results."
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_whatsapp")}
               className="font-body text-primary-foreground/50 hover:text-primary-foreground/70 text-sm mt-3 inline-block transition-colors underline underline-offset-2"
             >
-              Oder schreib mir direkt auf WhatsApp
+              Or message me directly on WhatsApp
             </a>
           </div>
 
           {sendingResults && (
             <p className="text-center font-body text-muted-foreground text-sm mb-4">
-              Ergebnisse werden per E-Mail gesendet...
+              Sending results via email...
             </p>
           )}
 
@@ -628,7 +628,7 @@ const Assessment = () => {
               onClick={() => navigate("/")}
               className="font-body text-muted-foreground hover:text-foreground text-sm transition-colors"
             >
-              ← Zurück zur Startseite
+              &larr; Back to Home
             </button>
           </div>
         </div>
@@ -646,13 +646,13 @@ const Assessment = () => {
             onClick={() => navigate("/")}
             className="font-body text-primary-foreground/60 hover:text-primary-foreground text-sm mb-4 flex items-center gap-1 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> Zurück
+            <ArrowLeft className="w-4 h-4" /> Back
           </button>
           <p className="font-body text-gold text-sm uppercase tracking-[0.25em] mb-2">
-            Beziehungsanalyse
-</p>
+            Relationship Assessment
+          </p>
           <h1 className="font-display text-2xl md:text-3xl text-primary-foreground">
-            Finde heraus, wo deine Beziehung steht
+            Find out where your relationship stands
           </h1>
         </div>
       </div>
@@ -661,7 +661,7 @@ const Assessment = () => {
       <div className="container mx-auto px-6 py-6 max-w-2xl">
         <div className="flex items-center justify-between mb-2">
           <span className="font-body text-sm text-muted-foreground">
-            Frage {currentQuestion + 1} von {questions.length}
+            Question {currentQuestion + 1} of {questions.length}
           </span>
           <div className="flex items-center gap-2">
             <CatIcon className={`w-4 h-4 ${catInfo.color}`} />
@@ -715,7 +715,7 @@ const Assessment = () => {
             disabled={currentQuestion === 0}
             className="font-body"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" /> Zurück
+            <ArrowLeft className="w-4 h-4 mr-2" /> Back
           </Button>
           <Button
             variant="hero"
@@ -723,7 +723,7 @@ const Assessment = () => {
             disabled={!answers[question.id]}
             className="px-8"
           >
-            {currentQuestion === questions.length - 1 ? "Ergebnis anzeigen" : "Weiter"}
+            {currentQuestion === questions.length - 1 ? "Show Results" : "Next"}
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </div>

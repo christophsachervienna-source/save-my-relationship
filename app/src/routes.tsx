@@ -18,13 +18,13 @@ export const routes: RouteRecord[] = [
         entry: 'src/pages/Index.tsx',
       },
       {
-        path: 'beziehungsanalyse',
+        path: 'assessment',
         lazy: lazy(() => import('./pages/Assessment')),
         entry: 'src/pages/Assessment.tsx',
       },
       {
-        path: 'assessment',
-        element: <Navigate to="/beziehungsanalyse" replace />,
+        path: 'beziehungsanalyse',
+        element: <Navigate to="/assessment" replace />,
       },
       {
         path: 'booking',
@@ -32,25 +32,37 @@ export const routes: RouteRecord[] = [
         entry: 'src/pages/Booking.tsx',
       },
       {
-        path: 'impressum',
+        path: 'legal',
         lazy: lazy(() => import('./pages/Impressum')),
         entry: 'src/pages/Impressum.tsx',
       },
       {
-        path: 'datenschutz',
+        path: 'impressum',
+        element: <Navigate to="/legal" replace />,
+      },
+      {
+        path: 'privacy',
         lazy: lazy(() => import('./pages/Datenschutz')),
         entry: 'src/pages/Datenschutz.tsx',
       },
       {
-        path: 'ratgeber',
+        path: 'datenschutz',
+        element: <Navigate to="/privacy" replace />,
+      },
+      {
+        path: 'guides',
         lazy: lazy(() => import('./pages/RatgeberIndex')),
         entry: 'src/pages/RatgeberIndex.tsx',
       },
       {
-        path: 'ratgeber/:slug',
+        path: 'guides/:slug',
         lazy: lazy(() => import('./pages/RatgeberArticle')),
         entry: 'src/pages/RatgeberArticle.tsx',
-        getStaticPaths: () => getAllSlugs().map(slug => `/ratgeber/${slug}`),
+        getStaticPaths: () => getAllSlugs().map(slug => `/guides/${slug}`),
+      },
+      {
+        path: 'ratgeber',
+        element: <Navigate to="/guides" replace />,
       },
       {
         path: '*',

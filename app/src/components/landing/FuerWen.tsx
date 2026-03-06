@@ -1,17 +1,17 @@
 import { CheckCircle2, XCircle } from "lucide-react";
 
 const forYou = [
-  "Du steckst in einer Beziehungskrise und willst aktiv etwas verändern",
-  "Du bist bereit, ehrlich auf dich selbst zu schauen — auch wenn es unbequem wird",
-  "Du bist Einzelperson und willst an dir arbeiten, auch ohne deinen Partner / deine Partnerin",
-  "Du brauchst Klarheit: Bleiben oder gehen — aber aus Stärke, nicht aus Angst",
-  "Du willst keine jahrelange Therapie, sondern einen konkreten Plan mit echten Ergebnissen",
+  "You're in a relationship crisis and want to actively change things",
+  "You're ready to take an honest look at yourself — even when it's uncomfortable",
+  "You're an individual who wants to work on yourself, even without your partner",
+  "You need clarity: Stay or leave — but from a place of strength, not fear",
+  "You don't want years of therapy — you want a concrete plan with real results",
 ];
 
 const notForYou = [
-  "Du suchst jemanden, der dir sagt, dass dein/e Partner/in schuld ist",
-  "Du willst nichts an dir selbst verändern",
-  "Du brauchst eine therapeutische Behandlung (z.B. bei Sucht, schweren Traumata oder psychischen Erkrankungen)",
+  "You're looking for someone to tell you it's all your partner's fault",
+  "You don't want to change anything about yourself",
+  "You need clinical treatment (e.g., for addiction, severe trauma, or mental health conditions)",
 ];
 
 const FuerWen = () => {
@@ -20,10 +20,10 @@ const FuerWen = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
-            Passt es?
+            Is it a fit?
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
-            Für wen ist dieses Coaching?
+            Who is this coaching for?
           </h2>
         </div>
 
@@ -31,7 +31,7 @@ const FuerWen = () => {
           {/* For You */}
           <div className="bg-card rounded-2xl p-8 border border-border">
             <h3 className="font-display text-xl text-foreground mb-6">
-              Das Coaching ist für dich, wenn...
+              This coaching is for you if...
             </h3>
             <ul className="space-y-4">
               {forYou.map((item) => (
@@ -48,7 +48,7 @@ const FuerWen = () => {
           {/* Not For You */}
           <div className="bg-card rounded-2xl p-8 border border-border">
             <h3 className="font-display text-xl text-foreground mb-6">
-              Das Coaching ist nicht für dich, wenn...
+              This coaching is not for you if...
             </h3>
             <ul className="space-y-4">
               {notForYou.map((item) => (

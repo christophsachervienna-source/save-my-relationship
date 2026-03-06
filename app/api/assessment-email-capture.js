@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Valid email is required" });
   }
 
-  const DOMAIN = process.env.DOMAIN || "diebeziehungretten.de";
+  const DOMAIN = process.env.DOMAIN || "savemyrelationship.org";
   const errors = [];
 
   // Step 1: CRITICAL — Save contact to audience (lead capture, never lose this)
@@ -41,35 +41,35 @@ export default async function handler(req, res) {
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       replyTo: NOTIFY_EMAIL,
       to: email,
-      subject: "Dein Assessment läuft — gleich hast du dein Ergebnis",
+      subject: "Your assessment is underway — your results are almost ready",
       html: `
         <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
           <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-            <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Beziehungsanalyse</p>
-            <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Du bist auf dem richtigen Weg</h1>
+            <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Relationship Assessment</p>
+            <h1 style="color: #ffffff; font-size: 24px; margin: 0;">You're on the right track</h1>
           </div>
 
           <div style="padding: 40px 30px; background: #FAFAF7;">
             <p style="font-size: 16px; line-height: 1.6;">
-              Schön, dass du die Beziehungsanalyse machst — das zeigt echte Stärke.
+              It's great that you're taking the Relationship Assessment — that takes real courage.
             </p>
             <p style="font-size: 16px; line-height: 1.6;">
-              Schließe die letzten Fragen ab, um dein persönliches Ergebnis mit konkreten
-              Empfehlungen zu erhalten. Es dauert nur noch 2 Minuten.
+              Complete the remaining questions to get your personalized results with specific
+              recommendations. It only takes 2 more minutes.
             </p>
             <div style="text-align: center; margin: 30px 0;">
               <a href="https://${DOMAIN}/assessment"
                  style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
-                Assessment fortsetzen
+                Continue Assessment
               </a>
             </div>
             <p style="font-size: 16px; line-height: 1.6; color: #666;">
-              Bis gleich,<br />Christoph
+              Talk soon,<br />Christoph
             </p>
           </div>
 
           <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-            <p>Die Beziehung retten — mit Christoph Sacher</p>
+            <p>Save My Relationship — with Christoph Sacher</p>
             <p>${DOMAIN}</p>
           </div>
         </div>
@@ -89,12 +89,12 @@ export default async function handler(req, res) {
       const { error } = await resend.emails.send({
         from: `Assessment Bot <${FROM_EMAIL}>`,
         to: NOTIFY_EMAIL,
-        subject: `Neuer Assessment-Lead: ${email} (gestartet, noch nicht abgeschlossen)`,
+        subject: `New assessment lead: ${email} (started, not yet completed)`,
         html: `
-          <h2>Neuer Assessment-Lead</h2>
-          <p><strong>E-Mail:</strong> ${email}</p>
-          <p><strong>Status:</strong> Assessment gestartet, noch nicht abgeschlossen</p>
-          <p><strong>Zeitpunkt:</strong> ${new Date().toLocaleString("de-AT", { timeZone: "Europe/Vienna" })}</p>
+          <h2>New Assessment Lead</h2>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Status:</strong> Assessment started, not yet completed</p>
+          <p><strong>Timestamp:</strong> ${new Date().toLocaleString("en-US", { timeZone: "Europe/Vienna" })}</p>
         `,
       });
       if (error) errors.push(`Notify: ${error.message}`);

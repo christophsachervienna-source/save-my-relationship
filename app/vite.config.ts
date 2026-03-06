@@ -4,7 +4,7 @@ import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 
-const SITE_URL = "https://app-one-virid-42.vercel.app";
+const SITE_URL = "https://www.savemyrelationship.org";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({

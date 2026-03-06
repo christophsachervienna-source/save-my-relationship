@@ -13,22 +13,22 @@ const AssessmentCTA = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-display text-3xl md:text-5xl text-primary-foreground mb-6 leading-tight">
-            Der erste Schritt ist der{" "}
-            <span className="text-gradient-gold italic">wichtigste</span>
+            The first step is the{" "}
+            <span className="text-gradient-gold italic">most important</span>
           </h2>
           <p className="font-body text-primary-foreground/70 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-            Mach jetzt die kostenlose Beziehungsanalyse und finde heraus, wo deine
-            Beziehung wirklich steht. In nur 3 Minuten – vertraulich und
-            unverbindlich.
+            Take the free relationship assessment now and find out where your
+            relationship really stands. Just 3 minutes — confidential and
+            no strings attached.
           </p>
           <Button variant="hero" size="lg" className="text-lg px-6 md:px-12 py-7 group max-w-full" asChild onClick={() => trackEvent("cta_bottom_assessment")}>
-            <Link to="/beziehungsanalyse">
-              Kostenlose Beziehungsanalyse starten
+            <Link to="/assessment">
+              Start Free Relationship Assessment
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </Button>
           <p className="font-body text-primary-foreground/40 text-sm mt-6">
-            Über 2.000 Menschen haben bereits teilgenommen
+            Over 2,000 people have already taken it
           </p>
         </div>
       </div>

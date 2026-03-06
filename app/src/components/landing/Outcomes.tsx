@@ -5,33 +5,33 @@ import { Link } from "react-router-dom";
 const outcomes = [
   {
     icon: MessageCircle,
-    title: "Wieder echte Gespräche führen",
+    title: "Have real conversations again",
     description:
-      "Statt Vorwürfe und Schweigen — offene, ehrliche Kommunikation, bei der sich beide gehört fühlen.",
+      "Instead of blame and silence — open, honest communication where both of you feel heard.",
   },
   {
     icon: Shield,
-    title: "Vertrauen wieder aufbauen",
+    title: "Rebuild trust",
     description:
-      "Schritt für Schritt eine neue Basis schaffen — nicht indem ihr die Vergangenheit vergisst, sondern indem ihr sie gemeinsam verarbeitet.",
+      "Build a new foundation step by step — not by forgetting the past, but by processing it together.",
   },
   {
     icon: Heart,
-    title: "Nähe und Verbindung zurückgewinnen",
+    title: "Regain closeness and connection",
     description:
-      "Die emotionale Distanz überwinden und wieder als Team zusammenwachsen — nicht als Mitbewohner.",
+      "Bridge the emotional distance and grow together as a team again — not as roommates.",
   },
   {
     icon: TrendingUp,
-    title: "Klarheit über deinen Weg",
+    title: "Clarity about your path",
     description:
-      "Ob zusammen bleiben oder getrennte Wege gehen — du triffst deine Entscheidung aus Stärke, nicht aus Angst.",
+      "Whether staying together or going separate ways — you make your decision from strength, not from fear.",
   },
   {
     icon: Sparkles,
-    title: "Muster durchbrechen",
+    title: "Break the patterns",
     description:
-      "Die immer gleichen Konflikte erkennen und endlich anders reagieren — bewusst statt automatisch.",
+      "Recognize the same recurring conflicts and finally respond differently — consciously instead of on autopilot.",
   },
 ];
 
@@ -41,14 +41,14 @@ const Outcomes = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
-            Ergebnisse
+            Results
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
-            Was du erwarten kannst
+            What you can expect
           </h2>
           <p className="font-body text-muted-foreground text-lg">
-            Kein vages Versprechen — sondern konkrete Veränderungen, die du
-            bereits nach den ersten Wochen spüren wirst.
+            No vague promises — real, tangible changes you'll feel
+            within the first few weeks.
           </p>
         </div>
 
@@ -74,18 +74,18 @@ const Outcomes = () => {
 
           {/* CTA card */}
           <Link
-            to="/beziehungsanalyse"
+            to="/assessment"
             className="flex items-center justify-center p-6 rounded-2xl bg-primary border border-primary hover:shadow-premium transition-all duration-500 hover:-translate-y-1 group"
           >
             <div className="text-center">
               <h3 className="font-display text-lg text-primary-foreground mb-2">
-                Bereit für den ersten Schritt?
+                Ready for the first step?
               </h3>
               <p className="font-body text-primary-foreground/60 text-sm mb-4">
-                Finde heraus, wo deine Beziehung steht.
+                Find out where your relationship stands.
               </p>
               <Button variant="hero" size="sm" className="group-hover:shadow-gold">
-                Beziehungsanalyse starten
+                Start Relationship Assessment
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>

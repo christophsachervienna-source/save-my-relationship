@@ -6,20 +6,20 @@ const steps = [
   {
     number: "01",
     icon: ClipboardCheck,
-    title: "Beziehungsanalyse ausfüllen",
-    description: "Beantworte wenige gezielte Fragen über deine Beziehung – ehrlich und in deinem Tempo.",
+    title: "Take the Relationship Assessment",
+    description: "Answer a few targeted questions about your relationship — honestly, at your own pace.",
   },
   {
     number: "02",
     icon: Mail,
-    title: "Ergebnisse erhalten",
-    description: "Du bekommst sofort eine persönliche Auswertung per E-Mail mit klaren Erkenntnissen.",
+    title: "Get Your Results",
+    description: "You'll immediately receive a personalized analysis by email with clear insights.",
   },
   {
     number: "03",
     icon: Sparkles,
-    title: "Nächste Schritte gehen",
-    description: "Mit konkreten Empfehlungen und der Möglichkeit, ein Coaching-Gespräch zu buchen.",
+    title: "Take the Next Step",
+    description: "With concrete recommendations and the option to book a coaching session.",
   },
 ];
 
@@ -29,13 +29,13 @@ const HowItWorks = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-gold text-sm uppercase tracking-[0.2em] mb-4">
-            So einfach geht's
+            Here's How It Works
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-6">
-            In 3 Schritten zu mehr Klarheit
+            3 Steps to More Clarity
           </h2>
           <p className="font-body text-primary-foreground/70 text-lg">
-            Kein langes Warten, keine Verpflichtungen. Finde heraus, wo du stehst.
+            No long waits, no commitments. Find out where you stand.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ const HowItWorks = () => {
 
         <div className="text-center">
           <Button variant="hero" size="lg" className="text-base px-12 py-6" asChild>
-            <Link to="/beziehungsanalyse">Jetzt Beziehungsanalyse starten</Link>
+            <Link to="/assessment">Start Your Relationship Assessment</Link>
           </Button>
         </div>
       </div>

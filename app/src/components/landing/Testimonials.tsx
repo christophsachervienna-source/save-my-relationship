@@ -2,24 +2,24 @@ import { Star, ArrowDown } from "lucide-react";
 
 const testimonials = [
   {
-    before: "Wir haben kaum noch geredet — jedes Gespräch endete im Streit.",
-    after: "Wir reden endlich wieder miteinander — richtig und ehrlich.",
+    before: "We had barely been talking — every conversation ended in a fight.",
+    after: "We're finally talking to each other again — really and honestly.",
     name: "Anna M.",
-    role: "Nach 8 Wochen Coaching",
+    role: "After 8 weeks of coaching",
     stars: 5,
   },
   {
-    before: "Ich war skeptisch, ob sich überhaupt noch etwas ändern kann.",
-    after: "Nach nur wenigen Wochen hat sich unsere Kommunikation komplett verändert. Absolut empfehlenswert.",
+    before: "I was skeptical whether anything could even change at this point.",
+    after: "After just a few weeks, our communication completely transformed. Absolutely recommended.",
     name: "Thomas K.",
-    role: "Nach 6 Wochen Coaching",
+    role: "After 6 weeks of coaching",
     stars: 5,
   },
   {
-    before: "Ich fühlte mich allein mit meinen Problemen und wusste nicht weiter.",
-    after: "Christoph gibt einem das Gefühl, dass Veränderung möglich ist — ohne zu urteilen.",
+    before: "I felt alone with my problems and didn't know what to do.",
+    after: "Christoph makes you feel that change is possible — without judgment.",
     name: "Sarah L.",
-    role: "Nach 12 Wochen Coaching",
+    role: "After 12 weeks of coaching",
     stars: 5,
   },
 ];
@@ -30,10 +30,10 @@ const Testimonials = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
-            Stimmen meiner Klienten
+            Client Testimonials
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
-            Was andere über die Zusammenarbeit sagen
+            What Others Say About Working Together
           </h2>
         </div>
 
@@ -55,10 +55,10 @@ const Testimonials = () => {
               {/* Before */}
               <div className="mb-4">
                 <span className="font-body text-xs uppercase tracking-wider text-muted-foreground">
-                  Vorher:
+                  Before:
                 </span>
                 <p className="font-body text-muted-foreground leading-relaxed mt-1 italic">
-                  „{t.before}"
+                  "{t.before}"
                 </p>
               </div>
 
@@ -70,10 +70,10 @@ const Testimonials = () => {
               {/* After */}
               <div className="mb-6">
                 <span className="font-body text-xs uppercase tracking-wider text-accent">
-                  Nachher:
+                  After:
                 </span>
                 <p className="font-body text-foreground leading-relaxed mt-1 font-medium">
-                  „{t.after}"
+                  "{t.after}"
                 </p>
               </div>
 

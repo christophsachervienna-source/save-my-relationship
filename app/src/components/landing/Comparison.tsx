@@ -5,24 +5,24 @@ import { trackEvent } from "@/lib/analytics";
 
 const rows = [
   {
-    alone: "Dieselben Muster wiederholen",
-    coaching: "Muster erkennen und durchbrechen",
+    alone: "Repeating the same patterns",
+    coaching: "Recognize and break patterns",
   },
   {
-    alone: "Konflikte eskalieren weiter",
-    coaching: "Konflikte konstruktiv lösen",
+    alone: "Conflicts keep escalating",
+    coaching: "Resolve conflicts constructively",
   },
   {
-    alone: "Emotionale Distanz wächst",
-    coaching: "Nähe und Verbindung aufbauen",
+    alone: "Emotional distance grows",
+    coaching: "Build closeness and connection",
   },
   {
-    alone: "Entscheidungen aus Angst treffen",
-    coaching: "Klarheit und Stärke gewinnen",
+    alone: "Making decisions out of fear",
+    coaching: "Gain clarity and strength",
   },
   {
-    alone: "Monate oder Jahre im Kreis drehen",
-    coaching: "Erste Veränderungen nach Wochen",
+    alone: "Going in circles for months or years",
+    coaching: "Real changes within weeks",
   },
 ];
 
@@ -32,10 +32,10 @@ const Comparison = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-accent text-sm uppercase tracking-[0.2em] mb-4">
-            Der Unterschied
+            The Difference
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-6">
-            Warum jetzt handeln?
+            Why act now?
           </h2>
         </div>
 
@@ -45,7 +45,7 @@ const Comparison = () => {
             {/* Alone column */}
             <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
               <h3 className="font-display text-lg text-muted-foreground mb-6 text-center">
-                Alleine weitermachen
+                Going it alone
               </h3>
               <ul className="space-y-4">
                 {rows.map((row) => (
@@ -62,7 +62,7 @@ const Comparison = () => {
             {/* Coaching column */}
             <div className="rounded-2xl border border-accent/30 bg-accent/5 p-6 md:p-8">
               <h3 className="font-display text-lg text-accent mb-6 text-center">
-                Mit Coaching
+                With Coaching
               </h3>
               <ul className="space-y-4">
                 {rows.map((row) => (
@@ -86,8 +86,8 @@ const Comparison = () => {
               asChild
               onClick={() => trackEvent("cta_comparison_assessment")}
             >
-              <Link to="/beziehungsanalyse">
-                Bereit für Veränderung?
+              <Link to="/assessment">
+                Ready for change?
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>

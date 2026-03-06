@@ -8,12 +8,12 @@ const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const timeLabels = {
-  asap: "So bald wie möglich",
-  "this-week": "Diese Woche",
-  "next-week": "Nächste Woche",
-  morning: "Morgens (9-12 Uhr)",
-  afternoon: "Nachmittags (12-17 Uhr)",
-  evening: "Abends (17-20 Uhr)",
+  asap: "As soon as possible",
+  "this-week": "This week",
+  "next-week": "Next week",
+  morning: "Morning (9am-12pm)",
+  afternoon: "Afternoon (12-5pm)",
+  evening: "Evening (5-8pm)",
 };
 
 export default async function handler(req, res) {
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Name, email, and preferred time are required" });
   }
 
-  const urgentTag = urgent ? "\ud83d\udd34 DRINGEND \u2014 " : "";
+  const urgentTag = urgent ? "\ud83d\udd34 URGENT \u2014 " : "";
   const timeLabel = timeLabels[preferredTime] || preferredTime;
   const errors = [];
 
@@ -52,26 +52,26 @@ export default async function handler(req, res) {
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       replyTo: NOTIFY_EMAIL,
       to: email,
-      subject: "Deine Gesprächsanfrage ist eingegangen",
+      subject: "Your consultation request has been received",
       html: `
         <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
           <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-            <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Danke für deine Anfrage, ${name.split(" ")[0]}!</h1>
+            <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Thank you for reaching out, ${name.split(" ")[0]}!</h1>
           </div>
           <div style="padding: 40px 30px; background: #FAFAF7;">
             <p style="font-size: 16px; line-height: 1.6;">
-              Ich habe deine Anfrage erhalten und melde mich ${urgent ? "so schnell wie möglich" : "in Kürze"} bei dir,
-              um einen passenden Termin für unser 15-minütiges Erstgespräch zu finden.
+              I've received your request and will get back to you ${urgent ? "as quickly as possible" : "shortly"}
+              to find a suitable time for our 15-minute initial consultation.
             </p>
             <p style="font-size: 16px; line-height: 1.6;">
-              <strong>Dein Wunschtermin:</strong> ${timeLabel}
+              <strong>Your preferred time:</strong> ${timeLabel}
             </p>
             <p style="font-size: 16px; line-height: 1.6; color: #666;">
-              Bis bald,<br />Christoph
+              Talk soon,<br />Christoph
             </p>
           </div>
           <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-            <p>Die Beziehung retten — mit Christoph Sacher</p>
+            <p>Save My Relationship — with Christoph Sacher</p>
           </div>
         </div>
       `,
@@ -90,15 +90,15 @@ export default async function handler(req, res) {
       const { error } = await resend.emails.send({
         from: `Booking Bot <${FROM_EMAIL}>`,
         to: NOTIFY_EMAIL,
-        subject: `${urgentTag}Neue Gesprächsanfrage: ${name}`,
+        subject: `${urgentTag}New consultation request: ${name}`,
         html: `
-          <h2>${urgentTag}Neue Gesprächsanfrage</h2>
+          <h2>${urgentTag}New Consultation Request</h2>
           <p><strong>Name:</strong> ${name}</p>
-          <p><strong>E-Mail:</strong> <a href="mailto:${email}">${email}</a></p>
-          <p><strong>Telefon:</strong> ${phone || "\u2014"}</p>
-          <p><strong>Wunschtermin:</strong> ${timeLabel}</p>
-          <p><strong>Nachricht:</strong> ${message || "\u2014"}</p>
-          ${urgent ? '<p style="color: red; font-weight: bold;">\u26a0\ufe0f Diese Person hat im Assessment "Kritisch" erzielt. Schnelle Reaktion empfohlen.</p>' : ""}
+          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Phone:</strong> ${phone || "\u2014"}</p>
+          <p><strong>Preferred time:</strong> ${timeLabel}</p>
+          <p><strong>Message:</strong> ${message || "\u2014"}</p>
+          ${urgent ? '<p style="color: red; font-weight: bold;">\u26a0\ufe0f This person scored "Critical" on the assessment. Quick response recommended.</p>' : ""}
         `,
       });
       if (error) errors.push(`Notify: ${error.message}`);

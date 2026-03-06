@@ -30,19 +30,19 @@ const Navbar = () => {
             href="#how-it-works"
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
           >
-            So funktioniert's
+            How It Works
           </a>
           <a
             href="#ueber-mich"
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
           >
-            Über mich
+            About
           </a>
           <a
             href="#erfahrungen"
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
           >
-            Erfahrungen
+            Testimonials
           </a>
           <a
             href="#faq"
@@ -51,18 +51,18 @@ const Navbar = () => {
             FAQ
           </a>
           <Link
-            to="/ratgeber"
+            to="/guides"
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors hidden md:block"
           >
-            Ratgeber
+            Guides
           </Link>
           <Button variant="hero" size="sm" className="px-6 hidden md:inline-flex" asChild>
-            <Link to="/beziehungsanalyse">Beziehungsanalyse starten</Link>
+            <Link to="/assessment">Start Assessment</Link>
           </Button>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden text-primary-foreground p-1"
-            aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -76,21 +76,21 @@ const Navbar = () => {
             onClick={() => setMenuOpen(false)}
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
           >
-            So funktioniert's
+            How It Works
           </a>
           <a
             href="#ueber-mich"
             onClick={() => setMenuOpen(false)}
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
           >
-            Über mich
+            About
           </a>
           <a
             href="#erfahrungen"
             onClick={() => setMenuOpen(false)}
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
           >
-            Erfahrungen
+            Testimonials
           </a>
           <a
             href="#faq"
@@ -100,15 +100,15 @@ const Navbar = () => {
             FAQ
           </a>
           <Link
-            to="/ratgeber"
+            to="/guides"
             onClick={() => setMenuOpen(false)}
             className="font-body text-primary-foreground/80 hover:text-primary-foreground text-sm transition-colors"
           >
-            Ratgeber
+            Guides
           </Link>
           <Button variant="hero" size="sm" className="w-full" asChild>
-            <Link to="/beziehungsanalyse" onClick={() => setMenuOpen(false)}>
-              Beziehungsanalyse starten
+            <Link to="/assessment" onClick={() => setMenuOpen(false)}>
+              Start Assessment
             </Link>
           </Button>
         </div>

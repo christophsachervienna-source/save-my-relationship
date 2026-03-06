@@ -12,10 +12,10 @@ const Datenschutz = () => {
             onClick={() => navigate("/")}
             className="font-body text-primary-foreground/60 hover:text-primary-foreground text-sm mb-4 flex items-center gap-1 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> Zurück
+            <ArrowLeft className="w-4 h-4" /> Back
           </button>
           <h1 className="font-display text-3xl text-primary-foreground">
-            Datenschutzerklärung
+            Privacy Policy
           </h1>
         </div>
       </div>
@@ -24,77 +24,74 @@ const Datenschutz = () => {
         <div className="prose prose-sm font-body text-muted-foreground space-y-6">
           <section>
             <h2 className="font-display text-xl text-foreground">
-              1. Datenschutz auf einen Blick
+              1. Privacy at a Glance
             </h2>
             <p>
-              Die folgenden Hinweise geben einen einfachen Überblick darüber,
-              was mit deinen personenbezogenen Daten passiert, wenn du diese
-              Website besuchst. Personenbezogene Daten sind alle Daten, mit
-              denen du persönlich identifiziert werden kannst.
+              The following information provides a simple overview of what
+              happens to your personal data when you visit this website.
+              Personal data is any data that can be used to personally
+              identify you.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              2. Verantwortliche Stelle
+              2. Data Controller
             </h2>
             <p>
               Christoph Sacher
               <br />
-              Carrer l'Esperança, 32
+              Carrer l'Esperanca, 32
               <br />
               07590 Cala Agulla, Illes Balears
               <br />
-              Spanien
+              Spain
               <br />
-              E-Mail: office@christophsacher.com
+              Email: office@christophsacher.com
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              3. Datenerfassung auf dieser Website
+              3. Data Collection on This Website
             </h2>
 
             <h3 className="font-display text-lg text-foreground mt-4">
-              Beziehungsanalyse
+              Relationship Assessment
             </h3>
             <p>
-              Wenn du die Beziehungsanalyse auf dieser Website ausfüllst,
-              werden deine Antworten lokal in deinem Browser verarbeitet und
-              ein Ergebnis berechnet. Deine Antworten werden nicht auf einem
-              Server gespeichert. Wenn du freiwillig deine E-Mail-Adresse
-              angibst, wird diese zusammen mit deinem Ergebnis verwendet, um
-              dir eine Zusammenfassung per E-Mail zu senden. Die E-Mail wird
-              über den Dienst Resend (resend.com) verschickt.
+              When you complete the Relationship Assessment on this website,
+              your answers are processed locally in your browser and a result
+              is calculated. Your answers are not stored on a server. If you
+              voluntarily provide your email address, it will be used together
+              with your results to send you a summary via email. The email is
+              sent through the service Resend (resend.com).
             </p>
 
             <h3 className="font-display text-lg text-foreground mt-4">
-              Kontaktaufnahme / Gesprächsanfrage
+              Contact / Consultation Request
             </h3>
             <p>
-              Wenn du über das Buchungsformular ein Erstgespräch anfragst,
-              werden dein Name, deine E-Mail-Adresse, optional deine
-              Telefonnummer sowie dein bevorzugter Terminwunsch an mich
-              weitergeleitet. Diese Daten verwende ich ausschließlich, um dich
-              zu kontaktieren und einen Termin zu vereinbaren.
+              When you request a consultation through the booking form, your
+              name, email address, optionally your phone number, and your
+              preferred appointment time are forwarded to me. I use this data
+              exclusively to contact you and schedule an appointment.
             </p>
 
             <h3 className="font-display text-lg text-foreground mt-4">
-              E-Mail-Versand
+              Email Delivery
             </h3>
             <p>
-              Für den Versand von E-Mails nutze ich den Dienst Resend
-              (Resend, Inc., USA). Resend verarbeitet deine E-Mail-Adresse
-              ausschließlich zum Zweck der E-Mail-Zustellung. Weitere
-              Informationen findest du in der{" "}
+              For sending emails, I use the service Resend (Resend, Inc.,
+              USA). Resend processes your email address solely for the purpose
+              of email delivery. For more information, please see the{" "}
               <a
                 href="https://resend.com/legal/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                Datenschutzerklärung von Resend
+                Resend Privacy Policy
               </a>
               .
             </p>
@@ -102,24 +99,23 @@ const Datenschutz = () => {
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              4. Webanalyse (Vercel Analytics)
+              4. Web Analytics (Vercel Analytics)
             </h2>
             <p>
-              Diese Website nutzt Vercel Analytics, einen Analysedienst der
-              Vercel Inc. (USA). Vercel Analytics erfasst anonymisierte
-              Leistungsdaten wie Seitenladezeiten und Web Vitals. Es werden
-              keine Cookies gesetzt und keine personenbezogenen Daten
-              (z.&nbsp;B. IP-Adressen) gespeichert. Die Verarbeitung dient
-              der Verbesserung der Website-Performance. Rechtsgrundlage ist
-              Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes
-              Interesse). Weitere Informationen findest du in der{" "}
+              This website uses Vercel Analytics, an analytics service provided
+              by Vercel Inc. (USA). Vercel Analytics collects anonymized
+              performance data such as page load times and Web Vitals. No
+              cookies are set and no personal data (e.g., IP addresses) is
+              stored. The processing serves to improve website performance.
+              Legal basis: Art.&nbsp;6(1)(f) GDPR (legitimate interest). For
+              more information, please see the{" "}
               <a
                 href="https://vercel.com/docs/analytics/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                Datenschutzerklärung von Vercel Analytics
+                Vercel Analytics Privacy Policy
               </a>
               .
             </p>
@@ -130,31 +126,29 @@ const Datenschutz = () => {
               5. Cookies
             </h2>
             <p>
-              Diese Website verwendet Cookies und ähnliche Technologien.
-              Beim ersten Besuch wirst du über ein Cookie-Banner um deine
-              Einwilligung gebeten. Du kannst deine Einstellungen jederzeit
-              über den Link „Cookie-Einstellungen" im Footer ändern.
+              This website uses cookies and similar technologies. On your first
+              visit, you will be asked for your consent via a cookie banner.
+              You can change your settings at any time using the "Cookie
+              Settings" link in the footer.
             </p>
 
             <h3 className="font-display text-lg text-foreground mt-4">
-              Notwendige Cookies
+              Essential Cookies
             </h3>
             <p>
-              Diese Cookies sind für den Betrieb der Website erforderlich
-              (z.&nbsp;B. Speicherung deiner Cookie-Einstellungen). Sie
-              können nicht deaktiviert werden. Rechtsgrundlage:
-              Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO.
+              These cookies are required for the website to function properly
+              (e.g., storing your cookie preferences). They cannot be
+              deactivated. Legal basis: Art.&nbsp;6(1)(b) GDPR.
             </p>
 
             <h3 className="font-display text-lg text-foreground mt-4">
-              Marketing-Cookies
+              Marketing Cookies
             </h3>
             <p>
-              Marketing-Cookies werden von Google Ads gesetzt, um die
-              Wirksamkeit von Werbekampagnen zu messen und dir relevante
-              Anzeigen zu zeigen. Diese Cookies werden nur mit deiner
-              ausdrücklichen Einwilligung gesetzt. Rechtsgrundlage:
-              Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (Einwilligung).
+              Marketing cookies are set by Google Ads to measure the
+              effectiveness of advertising campaigns and to show you relevant
+              ads. These cookies are only set with your explicit consent.
+              Legal basis: Art.&nbsp;6(1)(a) GDPR (consent).
             </p>
           </section>
 
@@ -163,18 +157,17 @@ const Datenschutz = () => {
               6. Hosting
             </h2>
             <p>
-              Diese Website wird bei Vercel Inc. (340 S Lemon Ave #4133,
-              Walnut, CA 91789, USA) gehostet. Vercel kann beim Zugriff auf
-              die Website technische Daten wie deine IP-Adresse, den
-              Browsertyp und den Zeitpunkt des Zugriffs erfassen. Weitere
-              Informationen findest du in der{" "}
+              This website is hosted by Vercel Inc. (340 S Lemon Ave #4133,
+              Walnut, CA 91789, USA). When accessing the website, Vercel may
+              collect technical data such as your IP address, browser type, and
+              the time of access. For more information, please see the{" "}
               <a
                 href="https://vercel.com/legal/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                Datenschutzerklärung von Vercel
+                Vercel Privacy Policy
               </a>
               .
             </p>
@@ -182,77 +175,74 @@ const Datenschutz = () => {
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              7. Deine Rechte
+              7. Your Rights
             </h2>
-            <p>Du hast jederzeit das Recht auf:</p>
+            <p>You have the right at any time to:</p>
             <ul className="list-disc list-inside space-y-1 mt-2">
-              <li>Auskunft über deine gespeicherten Daten</li>
-              <li>Berichtigung unrichtiger Daten</li>
-              <li>Löschung deiner Daten</li>
-              <li>Einschränkung der Verarbeitung</li>
-              <li>Datenübertragbarkeit</li>
-              <li>Widerspruch gegen die Verarbeitung</li>
+              <li>Access information about your stored data</li>
+              <li>Rectification of inaccurate data</li>
+              <li>Erasure of your data</li>
+              <li>Restriction of processing</li>
+              <li>Data portability</li>
+              <li>Object to processing</li>
             </ul>
             <p className="mt-2">
-              Wende dich dazu einfach per E-Mail an mich. Du hast außerdem das
-              Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu
-              beschweren.
+              Simply contact me via email to exercise these rights. You also
+              have the right to lodge a complaint with a data protection
+              supervisory authority.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-foreground">
-              8. Google Ads & Conversion-Tracking
+              8. Google Ads & Conversion Tracking
             </h2>
             <p>
-              Diese Website nutzt Google Ads, einen Dienst der Google Ireland
-              Limited (Gordon House, Barrow Street, Dublin 4, Irland).
+              This website uses Google Ads, a service provided by Google
+              Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland).
             </p>
 
             <h3 className="font-display text-lg text-foreground mt-4">
-              Conversion-Tracking
+              Conversion Tracking
             </h3>
             <p>
-              Wenn du über eine Google-Anzeige auf unsere Website gelangst,
-              wird von Google Ads ein Cookie auf deinem Gerät gesetzt
-              (Conversion-Cookie). Dieses Cookie dient dazu, den Erfolg
-              unserer Werbekampagnen zu messen — beispielsweise ob du die
-              Beziehungsanalyse abgeschlossen oder ein Erstgespräch
-              angefragt hast. Die erhobenen Daten werden von Google
-              anonymisiert ausgewertet und an uns nur in aggregierter Form
-              übermittelt. Wir erfahren nicht, welche Nutzer konkret über
-              eine Anzeige zu uns gekommen sind.
+              When you arrive at our website through a Google ad, Google Ads
+              places a cookie on your device (conversion cookie). This cookie
+              is used to measure the success of our advertising campaigns —
+              for example, whether you completed the Relationship Assessment or
+              requested a consultation. The collected data is anonymized by
+              Google and provided to us only in aggregated form. We do not
+              learn which specific users arrived via an ad.
             </p>
             <p>
-              Das Conversion-Tracking wird nur aktiviert, wenn du über das
-              Cookie-Banner in die Kategorie „Marketing" eingewilligt hast.
-              Rechtsgrundlage: Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO
-              (Einwilligung).
+              Conversion tracking is only activated if you have consented to
+              the "Marketing" category via the cookie banner. Legal basis:
+              Art.&nbsp;6(1)(a) GDPR (consent).
             </p>
 
             <h3 className="font-display text-lg text-foreground mt-4">
               Opt-out
             </h3>
             <p>
-              Du kannst deine Einwilligung jederzeit über den
-              Link „Cookie-Einstellungen" im Footer widerrufen. Darüber
-              hinaus kannst du personalisierte Werbung in den{" "}
+              You can withdraw your consent at any time using the "Cookie
+              Settings" link in the footer. Additionally, you can disable
+              personalized advertising in your{" "}
               <a
                 href="https://adssettings.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                Google-Anzeigeneinstellungen
+                Google Ads Settings
               </a>{" "}
-              deaktivieren. Weitere Informationen findest du in der{" "}
+              . For more information, please see the{" "}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
               >
-                Datenschutzerklärung von Google
+                Google Privacy Policy
               </a>
               .
             </p>

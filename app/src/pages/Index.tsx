@@ -21,22 +21,23 @@ import ScrollProgress from "@/components/ScrollProgress";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Christoph Sacher – Paartherapie & Beziehungscoaching",
+  name: "Christoph Sacher — Relationship Coaching & Couples Therapy",
   description:
-    "Paartherapie & Beziehungscoaching mit Christoph Sacher. Paarberatung für Männer und Frauen – einfühlsam, direkt, wirksam.",
-  url: "https://www.diebeziehungretten.de",
+    "Relationship coaching and couples therapy with Christoph Sacher. Compassionate, direct, and effective support for individuals and couples.",
+  url: "https://www.savemyrelationship.org",
   provider: {
     "@type": "Person",
     name: "Christoph Sacher",
-    jobTitle: "Beziehungscoach & Paartherapeut",
-    email: "christoph@diebeziehungretten.de",
+    jobTitle: "Relationship Coach & Couples Therapist",
+    email: "christoph@savemyrelationship.org",
   },
   areaServed: [
-    { "@type": "Country", name: "AT" },
-    { "@type": "Country", name: "DE" },
-    { "@type": "Country", name: "CH" },
+    { "@type": "Country", name: "US" },
+    { "@type": "Country", name: "GB" },
+    { "@type": "Country", name: "CA" },
+    { "@type": "Country", name: "AU" },
   ],
-  serviceType: ["Paartherapie", "Beziehungscoaching", "Paarberatung"],
+  serviceType: ["Couples Therapy", "Relationship Coaching", "Couples Counseling"],
 };
 
 const Index = () => {

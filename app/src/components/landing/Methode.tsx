@@ -1,45 +1,45 @@
 const keys = [
   {
-    title: "Eigenverantwortung",
-    oneliner: "Du kannst nur dich selbst verändern.",
+    title: "Personal Responsibility",
+    oneliner: "You can only change yourself.",
     description:
-      "Hör auf, deinen Partner ändern zu wollen. Der einzige Mensch, den du kontrollieren kannst, bist du. Und genau da beginnt die Veränderung.",
+      "Stop trying to change your partner. The only person you can control is you. And that's exactly where the change begins.",
   },
   {
-    title: "Raum aus Stärke",
-    oneliner: "Nähe entsteht durch Freiheit — nicht durch Klammern.",
+    title: "Space from Strength",
+    oneliner: "Closeness comes from freedom — not from clinging.",
     description:
-      "Gib Raum — nicht aus Rückzug, sondern aus innerer Sicherheit. Wer loslassen kann, zieht den anderen an.",
+      "Give space — not out of withdrawal, but from inner security. Those who can let go draw the other person closer.",
   },
   {
-    title: "Muster durchbrechen",
-    oneliner: "Jedes Paar hat unsichtbare Muster. Die meisten kennen ihre nicht.",
+    title: "Break the Patterns",
+    oneliner: "Every couple has invisible patterns. Most don't know theirs.",
     description:
-      "Ihr streitet nicht wirklich über den Abwasch. Dahinter stecken tiefere Dynamiken. Wer sie erkennt, kann sie verändern.",
+      "You're not really fighting about the dishes. There are deeper dynamics underneath. Once you see them, you can change them.",
   },
   {
-    title: "Verletzlichkeit als Stärke",
-    oneliner: "Mauern schützen — aber sie isolieren auch.",
+    title: "Vulnerability as Strength",
+    oneliner: "Walls protect — but they also isolate.",
     description:
-      "Echte Verbindung entsteht, wenn du dich zeigst. Nicht perfekt, sondern echt. Das erfordert Mut — und genau der macht den Unterschied.",
+      "Real connection happens when you show yourself. Not perfect, but real. That takes courage — and that courage makes all the difference.",
   },
   {
-    title: "Klarheit vor Harmonie",
-    oneliner: "Falscher Frieden zerstört mehr als ehrlicher Konflikt.",
+    title: "Clarity over Harmony",
+    oneliner: "False peace destroys more than honest conflict.",
     description:
-      "Sag, was du meinst. Nicht verletzend, aber klar. Beziehungen zerbrechen nicht an Ehrlichkeit — sondern an dem, was ungesagt bleibt.",
+      "Say what you mean. Not hurtful, but clear. Relationships don't break from honesty — they break from what's left unsaid.",
   },
   {
-    title: "Bewusste Entscheidung",
-    oneliner: "Eine Beziehung passiert nicht einfach. Du wählst sie — jeden Tag.",
+    title: "Conscious Choice",
+    oneliner: "A relationship doesn't just happen. You choose it — every day.",
     description:
-      "Nicht aus Angst bleiben, nicht aus Gewohnheit. Sondern weil du dich bewusst dafür entscheidest. Das verändert alles.",
+      "Don't stay out of fear, don't stay out of habit. Stay because you consciously choose to. That changes everything.",
   },
   {
-    title: "Ins Handeln kommen",
-    oneliner: "Erkenntnis ohne Handlung verändert nichts.",
+    title: "Take Action",
+    oneliner: "Insight without action changes nothing.",
     description:
-      "Kleine Schritte, konsequent umgesetzt, verändern alles. Nicht irgendwann. Jetzt.",
+      "Small steps, consistently taken, change everything. Not someday. Now.",
   },
 ];
 
@@ -49,14 +49,14 @@ const Methode = () => {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="font-body text-gold text-sm uppercase tracking-[0.2em] mb-4">
-            Meine Methode
+            My Method
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-6">
-            Die 7 Schlüssel zu einer starken Beziehung
+            The 7 Keys to a Strong Relationship
           </h2>
           <p className="font-body text-primary-foreground/70 text-lg">
-            Meine Methode basiert auf 7 Prinzipien, die ich in hunderten
-            Coachings bestätigt gesehen habe.
+            My method is based on 7 principles I've seen confirmed in hundreds
+            of coaching sessions.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ const Methode = () => {
                   {key.title}
                 </h3>
                 <p className="font-body text-gold text-sm font-medium mb-2">
-                  „{key.oneliner}"
+                  "{key.oneliner}"
                 </p>
                 <p className="font-body text-primary-foreground/60 text-sm leading-relaxed">
                   {key.description}

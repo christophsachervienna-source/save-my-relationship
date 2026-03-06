@@ -8,7 +8,7 @@ import Footer from '@/components/landing/Footer'
 import AssessmentCTA from '@/components/landing/AssessmentCTA'
 import { getArticleBySlug } from '@/lib/ratgeber'
 
-const SITE_URL = 'https://app-one-virid-42.vercel.app'
+const SITE_URL = 'https://www.savemyrelationship.org'
 
 const RatgeberArticle = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -20,10 +20,10 @@ const RatgeberArticle = () => {
         <Navbar />
         <section className="pt-40 pb-20 text-center">
           <h1 className="font-display text-3xl text-foreground mb-4">
-            Artikel nicht gefunden
+            Article Not Found
           </h1>
-          <Link to="/ratgeber" className="font-body text-gold-dark hover:underline">
-            Zurück zum Ratgeber
+          <Link to="/guides" className="font-body text-gold-dark hover:underline">
+            Back to Guides
           </Link>
         </section>
         <Footer />
@@ -31,7 +31,7 @@ const RatgeberArticle = () => {
     )
   }
 
-  const canonicalUrl = `${SITE_URL}/ratgeber/${article.slug}`
+  const canonicalUrl = `${SITE_URL}/guides/${article.slug}`
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -76,11 +76,11 @@ const RatgeberArticle = () => {
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mx-auto">
             <Link
-              to="/ratgeber"
+              to="/guides"
               className="inline-flex items-center gap-1.5 font-body text-sm text-muted-foreground hover:text-gold-dark transition-colors mb-10"
             >
               <ArrowLeft className="w-4 h-4" />
-              Alle Ratgeber
+              All Guides
             </Link>
 
             <header className="mb-16">
@@ -94,7 +94,7 @@ const RatgeberArticle = () => {
                 <span>{article.author}</span>
                 <span className="text-border">|</span>
                 <span>
-                  {new Date(article.date).toLocaleDateString('de-AT', {
+                  {new Date(article.date).toLocaleDateString('en-US', {
                     day: 'numeric',
                     month: 'long',
                     year: 'numeric',
@@ -103,7 +103,7 @@ const RatgeberArticle = () => {
                 <span className="text-border">|</span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  {article.readingTime} Min. Lesezeit
+                  {article.readingTime} min read
                 </span>
               </div>
             </header>

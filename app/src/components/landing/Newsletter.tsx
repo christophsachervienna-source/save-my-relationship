@@ -30,7 +30,7 @@ const Newsletter = () => {
       trackEvent("newsletter_signup");
       setSubmitted(true);
     } catch {
-      setError("Etwas ist schiefgelaufen. Bitte versuche es erneut.");
+      setError("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -45,26 +45,26 @@ const Newsletter = () => {
           </div>
 
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-4">
-            Wöchentliche Impulse für deine Beziehung
+            Weekly Insights for Your Relationship
           </h2>
           <p className="font-body text-primary-foreground/60 text-lg mb-10 max-w-lg mx-auto">
-            Jeden Montag ein konkreter Tipp, der dir hilft, deine Beziehung
-            besser zu verstehen — direkt in dein Postfach.
+            Every Monday, one actionable tip to help you understand your
+            relationship better — straight to your inbox.
           </p>
 
           {submitted ? (
             <div className="flex items-center justify-center gap-3 bg-primary-foreground/10 rounded-xl p-6">
               <CheckCircle2 className="w-6 h-6 text-gold shrink-0" />
               <p className="font-body text-primary-foreground text-base">
-                Du bist dabei! Schau in dein Postfach — die erste Mail kommt am Montag.
+                You're in! Check your inbox — the first email arrives on Monday.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
               <Input
                 type="email"
-                placeholder="deine@email.de"
-                aria-label="E-Mail-Adresse"
+                placeholder="your@email.com"
+                aria-label="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="flex-1 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40 py-6 text-base"
@@ -77,7 +77,7 @@ const Newsletter = () => {
                 disabled={submitting || !email.trim()}
                 className="px-8 group shrink-0"
               >
-                {submitting ? "..." : "Anmelden"}
+                {submitting ? "..." : "Subscribe"}
                 {!submitting && (
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 )}
@@ -91,7 +91,7 @@ const Newsletter = () => {
 
           {!submitted && (
             <p className="font-body text-primary-foreground/30 text-sm mt-4">
-              Kein Spam. Jederzeit abmeldbar. Kostenlos.
+              No spam. Unsubscribe anytime. Free.
             </p>
           )}
         </div>

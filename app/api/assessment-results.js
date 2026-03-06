@@ -8,9 +8,9 @@ const AUDIENCE_ID = (process.env.RESEND_AUDIENCE_ID || "").trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const categoryLabels = {
-  communication: { label: "Kommunikation", color: "#7C6DC0" },
-  intimacy: { label: "Nähe & Intimität", color: "#C5A572" },
-  trust: { label: "Vertrauen & Sicherheit", color: "#5B8C5A" },
+  communication: { label: "Communication", color: "#7C6DC0" },
+  intimacy: { label: "Closeness & Intimacy", color: "#C5A572" },
+  trust: { label: "Trust & Security", color: "#5B8C5A" },
 };
 
 function renderDetailedAnswersHtml(detailedAnswers) {
@@ -23,7 +23,7 @@ function renderDetailedAnswersHtml(detailedAnswers) {
   }
 
   let html = `<div style="margin-top: 30px;">
-    <h3 style="font-size: 18px; margin: 0 0 15px; color: #1a1a1a;">Deine Antworten im Detail</h3>`;
+    <h3 style="font-size: 18px; margin: 0 0 15px; color: #1a1a1a;">Your Answers in Detail</h3>`;
 
   for (const [cat, answers] of Object.entries(grouped)) {
     const info = categoryLabels[cat] || { label: cat, color: "#999" };
@@ -32,7 +32,7 @@ function renderDetailedAnswersHtml(detailedAnswers) {
         <h4 style="font-size: 15px; color: ${info.color}; margin: 0 0 10px; border-bottom: 2px solid ${info.color}; padding-bottom: 6px;">${info.label}</h4>`;
 
     for (const a of answers) {
-      const dots = "●".repeat(a.score) + "○".repeat(a.maxScore - a.score);
+      const dots = "\u25CF".repeat(a.score) + "\u25CB".repeat(a.maxScore - a.score);
       html += `
         <div style="background: white; border-radius: 8px; padding: 14px 16px; margin-bottom: 8px;">
           <p style="font-size: 14px; margin: 0 0 4px; color: #1a1a1a;"><strong>${a.questionText}</strong></p>
@@ -50,8 +50,8 @@ function renderDetailedAnswersHtml(detailedAnswers) {
 function renderNotificationAnswersHtml(detailedAnswers) {
   if (!detailedAnswers || !detailedAnswers.length) return "";
 
-  let html = `<h3>Antworten im Detail</h3><table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
-    <tr><th>Frage</th><th>Antwort</th><th>Punkte</th></tr>`;
+  let html = `<h3>Answers in Detail</h3><table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <tr><th>Question</th><th>Answer</th><th>Score</th></tr>`;
 
   for (const a of detailedAnswers) {
     const info = categoryLabels[a.category] || { label: a.category };
@@ -74,58 +74,58 @@ function scheduleDate(daysFromNow, hour = 9) {
 }
 
 function followUpEmail1(zone, totalScore, DOMAIN) {
-  const isUrgent = zone === "Kritisch" || zone === "Angespannt";
+  const isUrgent = zone === "Critical" || zone === "Strained";
   return {
-    subject: "Was die meisten in deiner Situation falsch machen",
+    subject: "What most people in your situation get wrong",
     html: `
       <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
         <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Die Beziehung retten</p>
-          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Der Fehler, den fast alle machen</h1>
+          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Save My Relationship</p>
+          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">The mistake almost everyone makes</h1>
         </div>
 
         <div style="padding: 40px 30px; background: #FAFAF7;">
-          <p style="font-size: 16px; line-height: 1.7;">Hallo,</p>
+          <p style="font-size: 16px; line-height: 1.7;">Hi there,</p>
           <p style="font-size: 16px; line-height: 1.7;">
-            gestern hast du dein Beziehungs-Assessment gemacht. Dein Ergebnis: <strong>${zone} (${totalScore}%)</strong>.
+            Yesterday you completed your Relationship Assessment. Your result: <strong>${zone} (${totalScore}%)</strong>.
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
-            Ich möchte ehrlich mit dir sein: <strong>Die meisten Menschen in deiner Situation machen einen entscheidenden Fehler.</strong>
+            I want to be honest with you: <strong>Most people in your situation make one critical mistake.</strong>
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
-            Sie versuchen, ihren Partner zu überzeugen. Mehr reden. Mehr erklären. Mehr beweisen, dass sie sich ändern. Aber das erzeugt Druck — und Druck erzeugt Gegendruck.
+            They try to convince their partner. More talking. More explaining. More proving that they'll change. But that creates pressure — and pressure creates resistance.
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
             ${isUrgent
-              ? "Bei deinem Ergebnis ist das besonders gefährlich, weil die Beziehung bereits unter starkem Druck steht. Jeder weitere Tag ohne klare Strategie kann die Distanz vergrößern."
-              : "Auch wenn eure Basis noch da ist — dieser Fehler kann die Distanz langsam, aber stetig vergrößern."
+              ? "With your result, this is especially dangerous because your relationship is already under significant strain. Every additional day without a clear strategy can increase the distance between you."
+              : "Even though your foundation is still there — this mistake can slowly but steadily widen the gap between you."
             }
           </p>
 
           <div style="background: white; border-left: 4px solid #C5A572; padding: 20px; border-radius: 0 8px 8px 0; margin: 25px 0;">
             <p style="font-size: 16px; line-height: 1.7; margin: 0; font-style: italic;">
-              <strong>Was stattdessen hilft:</strong> Hör auf zu drängen. Gib Raum. Nicht aus Gleichgültigkeit — sondern aus Stärke. Das klingt paradox, aber genau das verändert die Dynamik.
+              <strong>What actually helps:</strong> Stop pushing. Give space. Not out of indifference — but out of strength. It sounds paradoxical, but that's exactly what shifts the dynamic.
             </p>
           </div>
 
           <p style="font-size: 16px; line-height: 1.7;">
-            In einem kostenlosen Erstgespräch zeige ich dir, wie du das in deiner konkreten Situation umsetzt — Schritt für Schritt.
+            In a free consultation, I'll show you how to apply this to your specific situation — step by step.
           </p>
 
           <div style="text-align: center; margin: 30px 0;">
             <a href="https://${DOMAIN}/booking"
                style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
-              Kostenloses Erstgespräch buchen
+              Book Free Consultation
             </a>
           </div>
 
           <p style="font-size: 16px; line-height: 1.7; color: #666;">
-            Bis bald,<br />Christoph
+            Talk soon,<br />Christoph
           </p>
         </div>
 
         <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-          <p>Die Beziehung retten — mit Christoph Sacher</p>
+          <p>Save My Relationship — with Christoph Sacher</p>
           <p>${DOMAIN}</p>
         </div>
       </div>
@@ -135,56 +135,56 @@ function followUpEmail1(zone, totalScore, DOMAIN) {
 
 function followUpEmail2(zone, DOMAIN) {
   return {
-    subject: "Von der Trennung zurück zur Nähe — wie Marco es geschafft hat",
+    subject: "From the brink of breakup back to closeness — how Marco did it",
     html: `
       <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
         <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Klienten-Geschichte</p>
-          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">„Ich dachte, es ist vorbei."</h1>
+          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Client Story</p>
+          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">"I thought it was over."</h1>
         </div>
 
         <div style="padding: 40px 30px; background: #FAFAF7;">
-          <p style="font-size: 16px; line-height: 1.7;">Hallo,</p>
+          <p style="font-size: 16px; line-height: 1.7;">Hi there,</p>
           <p style="font-size: 16px; line-height: 1.7;">
-            ich möchte dir heute eine Geschichte erzählen. Von einem Mann, der vor ein paar Monaten genau da stand, wo du vielleicht gerade stehst.
+            I want to share a story with you today. About a man who, a few months ago, was standing exactly where you might be right now.
           </p>
 
           <div style="background: white; border-radius: 12px; padding: 25px; margin: 25px 0; border: 1px solid #eee;">
             <p style="font-size: 16px; line-height: 1.7; margin: 0 0 12px;">
-              <strong>Marco (38)</strong> kam zu mir, als seine Frau bereits die Koffer gepackt hatte. „Sie sagt, sie fühlt nichts mehr", hat er mir geschrieben. Er war verzweifelt.
+              <strong>Marco (38)</strong> came to me when his wife had already packed her bags. "She says she doesn't feel anything anymore," he wrote to me. He was desperate.
             </p>
             <p style="font-size: 16px; line-height: 1.7; margin: 0 0 12px;">
-              In den ersten Wochen haben wir <strong>nicht</strong> an der Beziehung gearbeitet — sondern an ihm. An seiner Reaktion auf den Schmerz. An seiner Kommunikation. An seinem Selbstwert.
+              In the first few weeks, we didn't work on the relationship — we worked on <strong>him</strong>. On how he reacted to the pain. On his communication. On his self-worth.
             </p>
             <p style="font-size: 16px; line-height: 1.7; margin: 0 0 12px;">
-              Das Ergebnis? Seine Frau hat die Koffer wieder ausgepackt. Nicht weil er sie überredet hat — sondern weil er sich verändert hat. Und sie hat es gespürt.
+              The result? His wife unpacked her bags. Not because he talked her into it — but because he changed. And she could feel it.
             </p>
             <p style="font-size: 16px; line-height: 1.7; margin: 0; font-style: italic; color: #666;">
-              „Christoph hat mir gezeigt, dass ich nicht meine Frau retten muss — sondern zuerst mich selbst." — Marco
+              "Christoph showed me that I didn't need to save my wife — I needed to save myself first." — Marco
             </p>
           </div>
 
           <p style="font-size: 16px; line-height: 1.7;">
-            Marcos Geschichte ist kein Einzelfall. Aber sie ist auch kein Zufall. Es braucht den Mut, sich Hilfe zu holen — und den richtigen Zeitpunkt.
+            Marco's story isn't an isolated case. But it's not a coincidence either. It takes the courage to seek help — and the right timing.
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
-            <strong>Dein Assessment hat gezeigt: ${zone}.</strong> Das heißt, jetzt ist der richtige Zeitpunkt.
+            <strong>Your assessment showed: ${zone}.</strong> That means now is the right time.
           </p>
 
           <div style="text-align: center; margin: 30px 0;">
             <a href="https://${DOMAIN}/booking"
                style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
-              Kostenloses Erstgespräch buchen
+              Book Free Consultation
             </a>
           </div>
 
           <p style="font-size: 16px; line-height: 1.7; color: #666;">
-            Ich freue mich auf dich,<br />Christoph
+            Looking forward to hearing from you,<br />Christoph
           </p>
         </div>
 
         <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-          <p>Die Beziehung retten — mit Christoph Sacher</p>
+          <p>Save My Relationship — with Christoph Sacher</p>
           <p>${DOMAIN}</p>
         </div>
       </div>
@@ -194,58 +194,58 @@ function followUpEmail2(zone, DOMAIN) {
 
 function followUpEmail3(zone, totalScore, DOMAIN) {
   return {
-    subject: "Letzte Frage: Willst du, dass sich etwas ändert?",
+    subject: "Last question: Do you want things to change?",
     html: `
       <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
         <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Eine ehrliche Frage</p>
-          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Willst du, dass sich etwas ändert?</h1>
+          <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">An Honest Question</p>
+          <h1 style="color: #ffffff; font-size: 24px; margin: 0;">Do you want things to change?</h1>
         </div>
 
         <div style="padding: 40px 30px; background: #FAFAF7;">
-          <p style="font-size: 16px; line-height: 1.7;">Hallo,</p>
+          <p style="font-size: 16px; line-height: 1.7;">Hi there,</p>
           <p style="font-size: 16px; line-height: 1.7;">
-            vor 5 Tagen hast du dein Beziehungs-Assessment gemacht. Dein Ergebnis war <strong>${zone} (${totalScore}%)</strong>.
+            5 days ago you took your Relationship Assessment. Your result was <strong>${zone} (${totalScore}%)</strong>.
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
-            Seitdem ist etwas Zeit vergangen. Und ich möchte dir eine ehrliche Frage stellen:
+            Some time has passed since then. And I want to ask you an honest question:
           </p>
 
           <div style="background: #2C2C2C; border-radius: 12px; padding: 30px; margin: 25px 0; text-align: center;">
             <p style="color: #ffffff; font-size: 20px; line-height: 1.5; margin: 0; font-weight: bold;">
-              Hat sich seit dem Assessment<br />etwas in deiner Beziehung verändert?
+              Has anything in your relationship<br />changed since the assessment?
             </p>
           </div>
 
           <p style="font-size: 16px; line-height: 1.7;">
-            Wenn die Antwort „Nein" ist — dann wird es auch in den nächsten Wochen nicht besser. Nicht von alleine. Das ist keine Kritik. Das ist die Realität, die ich bei hunderten Paaren gesehen habe.
+            If the answer is "No" — then it won't get better in the coming weeks either. Not on its own. That's not criticism. That's the reality I've seen with hundreds of couples.
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
-            <strong>Die gute Nachricht:</strong> Du musst nicht alles alleine lösen. Ein einziges Gespräch kann reichen, um Klarheit zu bekommen — über deine Situation, deine Optionen, und deinen nächsten Schritt.
+            <strong>The good news:</strong> You don't have to figure it all out alone. A single conversation can be enough to gain clarity — about your situation, your options, and your next step.
           </p>
           <p style="font-size: 16px; line-height: 1.7;">
-            Das Erstgespräch ist kostenlos, dauert ca. 20 Minuten und ist komplett unverbindlich. Kein Verkaufsgespräch. Nur du, ich, und deine Situation.
+            The initial consultation is free, takes about 20 minutes, and comes with zero obligation. No sales pitch. Just you, me, and your situation.
           </p>
 
           <div style="text-align: center; margin: 30px 0;">
             <a href="https://${DOMAIN}/booking"
                style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
-              Jetzt Erstgespräch buchen
+              Book Free Consultation Now
             </a>
-            <p style="font-size: 13px; color: #999; margin-top: 10px;">Kostenlos · 20 min · Unverbindlich</p>
+            <p style="font-size: 13px; color: #999; margin-top: 10px;">Free · 20 min · No obligation</p>
           </div>
 
           <p style="font-size: 16px; line-height: 1.7; color: #666;">
-            Alles Gute für dich und deine Beziehung,<br />Christoph
+            All the best for you and your relationship,<br />Christoph
           </p>
 
           <p style="font-size: 13px; line-height: 1.6; color: #999; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
-            P.S. Falls du gerade keine Hilfe brauchst — kein Problem. Ich wünsche dir von Herzen, dass es euch gut geht. Diese E-Mail ist die letzte automatische Nachricht von mir.
+            P.S. If you don't need help right now — no worries at all. I sincerely hope things are going well for you. This is the last automated email from me.
           </p>
         </div>
 
         <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-          <p>Die Beziehung retten — mit Christoph Sacher</p>
+          <p>Save My Relationship — with Christoph Sacher</p>
           <p>${DOMAIN}</p>
         </div>
       </div>
@@ -265,37 +265,37 @@ export default async function handler(req, res) {
   }
 
   const zoneMessages = {
-    Kritisch: {
-      headline: "Deine Beziehung steht auf der Kippe.",
-      body: "Ohne Veränderung wird sich die Situation in den nächsten Wochen weiter verschärfen. Aber du bist hier — das zeigt, dass du bereit bist. Jetzt zählt jeder Tag.",
+    Critical: {
+      headline: "Your relationship is at a tipping point.",
+      body: "Without change, things will continue to deteriorate in the coming weeks. But you're here — that shows you're ready. Every day counts now.",
       color: "#DC2626",
     },
-    Angespannt: {
-      headline: "Es gibt ernste Risse — aber die Grundlage ist noch da.",
-      body: "Die Probleme werden sich ohne aktives Handeln nicht von alleine lösen. Du brauchst jetzt einen klaren nächsten Schritt.",
+    Strained: {
+      headline: "There are serious cracks — but the foundation is still there.",
+      body: "These problems won't resolve themselves without active effort. You need a clear next step right now.",
       color: "#D97706",
     },
-    "Wackelig": {
-      headline: "Eure Beziehung hat Potenzial.",
-      body: "Du hast es früh erkannt. Das ist deine Chance. Viele warten, bis es zu spät ist. Du nicht.",
+    Shaky: {
+      headline: "Your relationship has potential.",
+      body: "You caught it early. That's your advantage. Many people wait until it's too late. You didn't.",
       color: "#2563EB",
     },
-    Stabil: {
-      headline: "Gute Grundlage — aber bleibt nicht stehen.",
-      body: "Eure Beziehung zeigt Stärke. Ein Coaching kann euch helfen, das Level zu halten und weiter zu wachsen.",
+    Stable: {
+      headline: "Strong foundation — but don't stop here.",
+      body: "Your relationship shows real strength. Coaching can help you maintain this level and continue to grow together.",
       color: "#16A34A",
     },
   };
 
-  const zoneInfo = zoneMessages[zone] || zoneMessages.Angespannt;
-  const DOMAIN = process.env.DOMAIN || "diebeziehungretten.de";
+  const zoneInfo = zoneMessages[zone] || zoneMessages.Strained;
+  const DOMAIN = process.env.DOMAIN || "savemyrelationship.org";
   const detailedHtml = renderDetailedAnswersHtml(detailedAnswers);
 
   const html = `
     <div style="font-family: 'Georgia', serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
       <div style="background: #2C2C2C; padding: 40px 30px; text-align: center;">
-        <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Dein Ergebnis</p>
-        <h1 style="color: #ffffff; font-size: 28px; margin: 0;">Beziehungs-Assessment</h1>
+        <p style="color: #C5A572; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px;">Your Results</p>
+        <h1 style="color: #ffffff; font-size: 28px; margin: 0;">Relationship Assessment</h1>
       </div>
 
       <div style="padding: 40px 30px; background: #FAFAF7;">
@@ -307,13 +307,13 @@ export default async function handler(req, res) {
         </div>
 
         <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 4px solid #7C6DC0;">
-          <strong>Kommunikation:</strong> ${categoryScores.communication}%
+          <strong>Communication:</strong> ${categoryScores.communication}%
         </div>
         <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 4px solid #C5A572;">
-          <strong>Nähe &amp; Intimität:</strong> ${categoryScores.intimacy}%
+          <strong>Closeness &amp; Intimacy:</strong> ${categoryScores.intimacy}%
         </div>
         <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 30px; border-left: 4px solid #5B8C5A;">
-          <strong>Vertrauen &amp; Sicherheit:</strong> ${categoryScores.trust}%
+          <strong>Trust &amp; Security:</strong> ${categoryScores.trust}%
         </div>
 
         ${detailedHtml}
@@ -321,15 +321,15 @@ export default async function handler(req, res) {
         <div style="background: #2C2C2C; border-radius: 12px; padding: 30px; text-align: center; color: white; margin-top: 30px;">
           <h3 style="font-size: 20px; margin: 0 0 10px;">${zoneInfo.headline}</h3>
           <p style="color: #aaa; line-height: 1.6; margin: 0 0 20px;">${zoneInfo.body}</p>
-          <a href="https://${DOMAIN}/booking${zone === "Kritisch" ? "?urgency=critical" : ""}"
+          <a href="https://${DOMAIN}/booking${zone === "Critical" ? "?urgency=critical" : ""}"
              style="display: inline-block; background: linear-gradient(135deg, #C5A572, #D4B896); color: #1a1a1a; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
-            Kostenloses Erstgespräch buchen
+            Book Free Consultation
           </a>
         </div>
       </div>
 
       <div style="padding: 20px 30px; text-align: center; color: #999; font-size: 12px;">
-        <p>Die Beziehung retten — mit Christoph Sacher</p>
+        <p>Save My Relationship — with Christoph Sacher</p>
         <p>${DOMAIN}</p>
       </div>
     </div>
@@ -358,7 +358,7 @@ export default async function handler(req, res) {
       from: `Christoph Sacher <${FROM_EMAIL}>`,
       replyTo: NOTIFY_EMAIL,
       to: email,
-      subject: `Dein Beziehungs-Assessment Ergebnis: ${zone} (${totalScore}%)`,
+      subject: `Your Relationship Assessment Result: ${zone} (${totalScore}%)`,
       html,
     });
     if (error) errors.push(`User results email: ${error.message}`);
@@ -376,14 +376,14 @@ export default async function handler(req, res) {
       const { error } = await resend.emails.send({
         from: `Assessment Bot <${FROM_EMAIL}>`,
         to: NOTIFY_EMAIL,
-        subject: `Neues Assessment: ${zone} (${totalScore}%) — ${email}`,
+        subject: `New Assessment: ${zone} (${totalScore}%) — ${email}`,
         html: `
-          <h2>Neues Assessment abgeschlossen</h2>
-          <p><strong>E-Mail:</strong> ${email}</p>
-          <p><strong>Ergebnis:</strong> ${zone} (${totalScore}%)</p>
-          <p><strong>Kommunikation:</strong> ${categoryScores.communication}%</p>
-          <p><strong>Nähe &amp; Intimität:</strong> ${categoryScores.intimacy}%</p>
-          <p><strong>Vertrauen &amp; Sicherheit:</strong> ${categoryScores.trust}%</p>
+          <h2>New Assessment Completed</h2>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Result:</strong> ${zone} (${totalScore}%)</p>
+          <p><strong>Communication:</strong> ${categoryScores.communication}%</p>
+          <p><strong>Closeness &amp; Intimacy:</strong> ${categoryScores.intimacy}%</p>
+          <p><strong>Trust &amp; Security:</strong> ${categoryScores.trust}%</p>
           ${notificationAnswersHtml}
         `,
       });

@@ -67,7 +67,7 @@ const ExitIntentPopup = () => {
           <Dialog.Close asChild>
             <button
               className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Schließen"
+              aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
@@ -75,11 +75,11 @@ const ExitIntentPopup = () => {
 
           <div className="text-center">
             <Dialog.Title className="font-display text-2xl md:text-3xl text-foreground mb-4">
-              Du bist nicht allein.
+              You're not alone in this.
             </Dialog.Title>
             <p className="font-body text-muted-foreground text-base leading-relaxed mb-8">
-              Über 2.000 Menschen haben die kostenlose Beziehungsanalyse bereits
-              gemacht. In nur 3 Minuten weißt du, wo ihr steht.
+              Over 2,000 people have already taken the free relationship
+              assessment. In just 3 minutes, you'll know where you stand.
             </p>
 
             <div className="flex flex-col gap-3">
@@ -90,7 +90,7 @@ const ExitIntentPopup = () => {
                 asChild
                 onClick={handleCtaClick}
               >
-                <Link to="/beziehungsanalyse">Beziehungsanalyse starten</Link>
+                <Link to="/assessment">Start Assessment</Link>
               </Button>
               <a
                 href={WHATSAPP_URL}
@@ -100,11 +100,11 @@ const ExitIntentPopup = () => {
                 onClick={() => trackEvent("cta_whatsapp")}
               >
                 <MessageCircle className="w-4 h-4" />
-                Oder schreib mir direkt auf WhatsApp
+                Or message me directly on WhatsApp
               </a>
               <Dialog.Close asChild>
                 <button className="font-body text-muted-foreground hover:text-foreground text-sm transition-colors py-2">
-                  Nicht jetzt
+                  Not right now
                 </button>
               </Dialog.Close>
             </div>
